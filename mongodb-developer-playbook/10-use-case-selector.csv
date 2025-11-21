@@ -1,0 +1,164 @@
+MongoDB Developer Playbook - Use Case Selector & Pattern Decision Matrix||||||||
+||||||||
+PROJECT CHARACTERISTICS ASSESSMENT||||||||
+Complete this assessment to get personalized schema pattern recommendations||||||||
+||||||||
+SECTION 1: DATA CHARACTERISTICS||||||||
+Question|Your Answer|Weight|Options|||||||
+1. Primary data model|Nested/Hierarchical|5|Flat tables, Nested/Hierarchical, Graph, Time-series, Key-Value|||||||
+2. Average document complexity|Moderate (5-20 fields)|3|Simple (<5 fields), Moderate (5-20 fields), Complex (20-50 fields), Very Complex (>50 fields)|||||||
+3. Document size range|10-100 KB|4|<10 KB, 10-100 KB, 100KB-1MB, >1MB|||||||
+4. Schema stability|Evolving frequently|4|Stable, Evolving gradually, Evolving frequently, Highly dynamic|||||||
+5. Relationship complexity|Moderate (2-3 levels)|4|Simple (1 level), Moderate (2-3 levels), Complex (4-5 levels), Very Complex (>5 levels)|||||||
+6. Array sizes|Medium (10-100 items)|3|Small (<10 items), Medium (10-100 items), Large (100-1000 items), Very Large (>1000 items)|||||||
+||||||||
+SECTION 2: ACCESS PATTERNS||||||||
+Question|Your Answer|Weight|Options|||||||
+7. Read:Write ratio|80:20 (Read heavy)|5|20:80 (Write heavy), 50:50 (Balanced), 80:20 (Read heavy), 95:5 (Extremely read heavy)|||||||
+8. Query complexity|Complex aggregations|4|Simple lookups, Filtered searches, Moderate aggregations, Complex aggregations|||||||
+9. Primary access method|By composite key|4|By ID, By single field, By composite key, Full collection scan|||||||
+10. Join frequency|Occasional|4|Never, Rare, Occasional, Frequent|||||||
+11. Full-text search needs|Important|3|Not needed, Nice to have, Important, Critical|||||||
+12. Geospatial queries|Not needed|2|Not needed, Basic distance, Complex polygons, Real-time tracking|||||||
+||||||||
+SECTION 3: PERFORMANCE REQUIREMENTS||||||||
+Question|Your Answer|Weight|Options|||||||
+13. Query latency target|<100ms|5|<10ms (Ultra-fast), <100ms (Fast), <500ms (Moderate), <1s (Acceptable)|||||||
+14. Throughput requirements|1000-10000 ops/sec|4|<100 ops/sec, 100-1000 ops/sec, 1000-10000 ops/sec, >10000 ops/sec|||||||
+15. Consistency requirements|Strong|4|Eventual, Session, Strong, Linearizable|||||||
+16. Concurrent users|10000-100000|3|<1000, 1000-10000, 10000-100000, >100000|||||||
+||||||||
+SECTION 4: SCALE & GROWTH||||||||
+Question|Your Answer|Weight|Options|||||||
+17. Current data volume|100GB - 1TB|4|<1GB, 1-100GB, 100GB - 1TB, >1TB|||||||
+18. Expected growth rate|20-50% per year|4|<10% per year, 10-20% per year, 20-50% per year, >50% per year|||||||
+19. Geographic distribution|Multi-region|3|Single region, Multi-region, Global|||||||
+||||||||
+SECTION 5: OPERATIONAL CONSTRAINTS||||||||
+Question|Your Answer|Weight|Options|||||||
+20. Team MongoDB expertise|Intermediate|3|Beginner, Intermediate, Advanced, Expert|||||||
+21. Development timeline|3-6 months|2|<3 months, 3-6 months, 6-12 months, >12 months|||||||
+22. Budget constraints|Moderate|2|Tight, Moderate, Flexible, Unlimited|||||||
+||||||||
+PATTERN SCORING MATRIX||||||||
+Pattern|Data Fit|Access Fit|Performance Fit|Scale Fit|Ops Fit|Total Score|Weighted Score|Recommendation
+Embedded Documents|=IF(B8="Nested/Hierarchical",5,2)|=IF(B14="80:20 (Read heavy)",5,3)|=IF(B20="<100ms",4,3)|=IF(B26=">1TB",2,4)|=IF(B32="Intermediate",5,3)|=B40+C40+D40+E40+F40|=B40*C8+C40*C14+D40*C20+E40*C26+F40*C32|=IF(H40>=LARGE($H$40:$H$52,3),"✓ Recommended","Consider")
+Extended Reference|=IF(B10="Moderate (5-20 fields)",4,3)|=IF(B16="Complex aggregations",5,3)|=IF(B20="<100ms",5,3)|=IF(B26=">1TB",4,3)|=IF(B32="Intermediate",4,3)|=B41+C41+D41+E41+F41|=B41*C8+C41*C14+D41*C20+E41*C26+F41*C32|=IF(H41>=LARGE($H$40:$H$52,3),"✓ Recommended","Consider")
+Subset Pattern|=IF(B13="Medium (10-100 items)",4,2)|=IF(B14="80:20 (Read heavy)",5,3)|=IF(B20="<100ms",4,3)|=IF(B26=">1TB",3,4)|=IF(B32="Intermediate",4,3)|=B42+C42+D42+E42+F42|=B42*C8+C42*C14+D42*C20+E42*C26+F42*C32|=IF(H42>=LARGE($H$40:$H$52,3),"✓ Recommended","Consider")
+Computed Pattern|=IF(B16="Complex aggregations",5,2)|=IF(B14="80:20 (Read heavy)",5,3)|=IF(B20="<100ms",5,3)|=IF(B26=">1TB",3,4)|=IF(B32="Intermediate",4,3)|=B43+C43+D43+E43+F43|=B43*C8+C43*C14+D43*C20+E43*C26+F43*C32|=IF(H43>=LARGE($H$40:$H$52,3),"✓ Recommended","Consider")
+Bucket Pattern|=IF(B8="Time-series",5,1)|=IF(B16="Moderate aggregations",4,2)|=IF(B21="1000-10000 ops/sec",4,3)|=IF(B26=">1TB",5,3)|=IF(B32="Advanced",3,4)|=B44+C44+D44+E44+F44|=B44*C8+C44*C14+D44*C20+E44*C26+F44*C32|=IF(H44>=LARGE($H$40:$H$52,3),"✓ Recommended","Consider")
+Schema Versioning|=IF(B11="Evolving frequently",5,2)|=IF(B14="80:20 (Read heavy)",3,3)|=IF(B20="<100ms",3,3)|=IF(B27="20-50% per year",4,3)|=IF(B32="Intermediate",4,3)|=B45+C45+D45+E45+F45|=B45*C8+C45*C14+D45*C20+E45*C26+F45*C32|=IF(H45>=LARGE($H$40:$H$52,3),"✓ Recommended","Consider")
+Tree/Hierarchy Pattern|=IF(B12="Complex (4-5 levels)",5,2)|=IF(B16="Complex aggregations",4,3)|=IF(B20="<100ms",3,4)|=IF(B26=">1TB",3,4)|=IF(B32="Advanced",3,4)|=B46+C46+D46+E46+F46|=B46*C8+C46*C14+D46*C20+E46*C26+F46*C32|=IF(H46>=LARGE($H$40:$H$52,3),"✓ Recommended","Consider")
+Polymorphic Pattern|=IF(B11="Highly dynamic",5,2)|=IF(B16="Moderate aggregations",3,3)|=IF(B20="<100ms",3,3)|=IF(B26=">1TB",3,4)|=IF(B32="Intermediate",4,3)|=B47+C47+D47+E47+F47|=B47*C8+C47*C14+D47*C20+E47*C26+F47*C32|=IF(H47>=LARGE($H$40:$H$52,3),"✓ Recommended","Consider")
+Attribute Pattern|=IF(B10="Very Complex (>50 fields)",5,1)|=IF(B16="Filtered searches",4,3)|=IF(B20="<100ms",4,3)|=IF(B26=">1TB",3,4)|=IF(B32="Intermediate",5,3)|=B48+C48+D48+E48+F48|=B48*C8+C48*C14+D48*C20+E48*C26+F48*C32|=IF(H48>=LARGE($H$40:$H$52,3),"✓ Recommended","Consider")
+Outlier Pattern|=IF(B13="Very Large (>1000 items)",5,1)|=IF(B14="80:20 (Read heavy)",4,3)|=IF(B20="<100ms",4,3)|=IF(B26=">1TB",4,3)|=IF(B32="Advanced",3,4)|=B49+C49+D49+E49+F49|=B49*C8+C49*C14+D49*C20+E49*C26+F49*C32|=IF(H49>=LARGE($H$40:$H$52,3),"✓ Recommended","Consider")
+Approximation Pattern|=IF(B22="Strong",1,4)|=IF(B14="80:20 (Read heavy)",5,2)|=IF(B20="<100ms",5,2)|=IF(B21=">10000 ops/sec",5,2)|=IF(B32="Intermediate",5,2)|=B50+C50+D50+E50+F50|=B50*C8+C50*C14+D50*C20+E50*C26+F50*C32|=IF(H50>=LARGE($H$40:$H$52,3),"✓ Recommended","Consider")
+Document Versioning|=IF(B11="Evolving frequently",4,2)|=IF(B14="80:20 (Read heavy)",3,3)|=IF(B22="Strong",5,3)|=IF(B26=">1TB",3,4)|=IF(B32="Intermediate",4,3)|=B51+C51+D51+E51+F51|=B51*C8+C51*C14+D51*C20+E51*C26+F51*C32|=IF(H51>=LARGE($H$40:$H$52,3),"✓ Recommended","Consider")
+Sharding Pattern|=IF(B26=">1TB",5,1)|=IF(B21=">10000 ops/sec",5,2)|=IF(B21=">10000 ops/sec",5,2)|=IF(B26=">1TB",5,2)|=IF(B32="Advanced",2,5)|=B52+C52+D52+E52+F52|=B52*C8+C52*C14+D52*C20+E52*C26+F52*C32|=IF(H52>=LARGE($H$40:$H$52,3),"✓ Recommended","Consider")
+||||||||
+TOP RECOMMENDATIONS||||||||
+Rank|Pattern|Weighted Score|Confidence|Reason||||
+1st|=INDEX($A$40:$A$52,MATCH(MAX($H$40:$H$52),$H$40:$H$52,0))|=MAX(H40:H52)|=IF(C56>200,"High",IF(C56>150,"Medium","Low"))|Best overall fit for your requirements||||
+2nd|=INDEX($A$40:$A$52,MATCH(LARGE($H$40:$H$52,2),$H$40:$H$52,0))|=LARGE(H40:H52,2)|=IF(C57>200,"High",IF(C57>150,"Medium","Low"))|Strong alternative approach||||
+3rd|=INDEX($A$40:$A$52,MATCH(LARGE($H$40:$H$52,3),$H$40:$H$52,0))|=LARGE(H40:H52,3)|=IF(C58>200,"High",IF(C58>150,"Medium","Low"))|Consider for specific scenarios||||
+||||||||
+PATTERN COMPATIBILITY ANALYSIS||||||||
+Pattern Combination|Compatibility|Use Case|Complexity|Benefit|||
+Embedded + Computed|High|E-commerce orders with totals|Low|Fast reads, pre-calculated values|||
+Extended Reference + Subset|High|Social media posts with comments|Medium|Balanced performance and flexibility|||
+Attribute + Polymorphic|Medium|Product catalog with variants|Medium|Flexible schema for diverse products|||
+Bucket + Computed|High|Time-series analytics|Medium|Efficient storage and queries|||
+Schema Versioning + Document Versioning|Medium|Evolving applications with audit trails|High|Complete history and flexibility|||
+Sharding + Bucket|High|Large-scale IoT/time-series|High|Scalability for massive datasets|||
+Outlier + Subset|Medium|Social networks with influencers|Medium|Handle extreme cases efficiently|||
+||||||||
+USE CASE SPECIFIC RECOMMENDATIONS||||||||
+Use Case Category|Recommended Pattern|Alternative Pattern|Complexity Rating|Notes||||
+E-Commerce Platform|Embedded + Extended Reference|Computed + Subset|Medium|Balance between performance and flexibility||||
+Social Media Application|Extended Reference + Subset|Embedded + Outlier|Medium-High|Handle varying content sizes||||
+Content Management System|Polymorphic + Attribute|Embedded + Schema Versioning|Medium|Flexible content types||||
+IoT / Sensor Data|Bucket + Computed|Sharding + Approximation|Medium|High volume time-series data||||
+Financial Transactions|Document Versioning + Computed|Embedded + Schema Versioning|Medium-High|Audit compliance required||||
+Real-time Analytics|Approximation + Bucket|Computed + Sharding|Medium|Speed over perfect accuracy||||
+Catalog / Inventory|Attribute + Extended Reference|Embedded + Computed|Low-Medium|Varying product attributes||||
+User Management|Embedded + Schema Versioning|Extended Reference|Low|User profiles with preferences||||
+Messaging Platform|Subset + Outlier|Extended Reference|Medium|Conversations with many messages||||
+Gaming Leaderboards|Embedded + Computed|Approximation + Sharding|Low-Medium|Real-time scoring||||
+Document Management|Polymorphic + Document Versioning|Attribute + Schema Versioning|Medium-High|Multiple document types and versions||||
+Booking / Reservation|Embedded + Computed|Extended Reference|Low-Medium|Availability and pricing||||
+||||||||
+COMPLEXITY ASSESSMENT||||||||
+Factor|Your Score|Impact on Complexity|Rating||||
+Number of Collections|8|=IF(B81<5,"Low",IF(B81<15,"Medium","High"))|=IF(C81="High",3,IF(C81="Medium",2,1))||||
+Relationship Depth|=IF(B12="Simple (1 level)",1,IF(B12="Moderate (2-3 levels)",2,IF(B12="Complex (4-5 levels)",3,4)))|=IF(B82<=2,"Low",IF(B82<=3,"Medium","High"))|=IF(C82="High",3,IF(C82="Medium",2,1))||||
+Schema Changes/Month|3|=IF(B83<2,"Low",IF(B83<5,"Medium","High"))|=IF(C83="High",3,IF(C83="Medium",2,1))||||
+Query Complexity|=IF(B16="Simple lookups",1,IF(B16="Filtered searches",2,IF(B16="Moderate aggregations",3,4)))|=IF(B84<=2,"Low",IF(B84<=3,"Medium","High"))|=IF(C84="High",3,IF(C84="Medium",2,1))||||
+Team Experience|=IF(B32="Beginner",1,IF(B32="Intermediate",2,IF(B32="Advanced",3,4)))|=IF(B85<=2,"Risk",IF(B85<=3,"Manageable","Strength"))|=IF(C85="Risk",3,IF(C85="Manageable",2,1))||||
+||||||||
+Total Complexity Score||=SUM(D81:D85)|=SUM(D81:D85)||||
+Project Complexity Rating||=IF(B87<8,"Low - Straightforward",IF(B87<12,"Medium - Manageable","High - Requires Careful Planning"))||||
+||||||||
+RISK FACTORS||||||||
+Risk Factor|Detected?|Severity|Mitigation|Priority|||
+Unbounded array growth|=IF(B13="Very Large (>1000 items)","Yes","No")|=IF(B91="Yes","High","Low")|Use Subset or Outlier pattern|=IF(C91="High","High","Low")|||
+Document size approaching 16MB|=IF(B10=">1MB","Yes","No")|=IF(B92="Yes","High","Low")|Implement Subset pattern or use GridFS|=IF(C92="High","High","Low")|||
+Complex multi-level joins|=IF(B17="Frequent","Yes","No")|=IF(B93="Yes","Medium","Low")|Denormalize with Extended Reference|=IF(C93="High","High","Medium")|||
+High write contention|=IF(B14="20:80 (Write heavy)","Yes","No")|=IF(B94="Yes","Medium","Low")|Consider sharding or optimize indexes|=IF(C94="High","High","Medium")|||
+Schema instability|=IF(B11="Highly dynamic","Yes","No")|=IF(B95="Yes","Medium","Low")|Implement Schema Versioning pattern|=IF(C95="High","High","Medium")|||
+Poor query performance|=IF(B16="Complex aggregations","Potential","No")|=IF(B96="Potential","Medium","Low")|Use Computed pattern and proper indexes|=IF(C96="High","High","Medium")|||
+Scalability concerns|=IF(B26=">1TB","Yes","No")|=IF(B97="Yes","High","Low")|Plan for sharding early|=IF(C97="High","High","Medium")|||
+||||||||
+Critical Risks||=COUNTIF(C91:C97,"High")|=COUNTIF(C91:C97,"High")|||
+Medium Risks||=COUNTIF(C91:C97,"Medium")|=COUNTIF(C91:C97,"Medium")|||
+Risk Level||=IF(B99>2,"High - Address Immediately",IF(B99>0,"Medium - Plan Mitigation","Low - Monitor"))||||
+||||||||
+IMPLEMENTATION ROADMAP||||||||
+Phase|Pattern to Implement|Timeline|Dependencies|Success Criteria|||
+Phase 1|=B56|Weeks 1-4|Schema design complete|Basic CRUD operations working|||
+Phase 2|=B57|Weeks 5-8|Phase 1 complete|Complex queries optimized|||
+Phase 3|Indexing Strategy|Weeks 9-10|Phases 1-2 complete|All queries under latency targets|||
+Phase 4|=IF(B99>0,"Risk mitigation: "&D91,"Performance optimization")|Weeks 11-12|Phases 1-3 complete|All risks mitigated|||
+Phase 5|Testing & Validation|Weeks 13-14|All phases complete|Production-ready|||
+||||||||
+DECISION SUMMARY||||||||
+||||||||
+PRIMARY RECOMMENDATION||||||
+Pattern|=B56|||||
+Confidence|=D56|||||
+Complexity|=IF(B87<8,"Low",IF(B87<12,"Medium","High"))|||||
+Risk Level|=IF(B99>2,"High",IF(B99>0,"Medium","Low"))|||||
+||||||||
+SECONDARY OPTIONS||||||
+Alternative 1|=B57|Score: |=C57|||
+Alternative 2|=B58|Score: |=C58|||
+||||||||
+CRITICAL ACTIONS REQUIRED||||||
+1|=IF(B91="Yes","Implement Subset/Outlier pattern for large arrays","Review data model for optimization")||||
+2|=IF(B97="Yes","Plan sharding strategy early","Monitor growth patterns")||||
+3|=IF(B92="Yes","Address document size concerns immediately","Optimize document structure")||||
+4|=IF(B85<=2,"Provide MongoDB training to team","Leverage team's MongoDB expertise")||||
+5|=IF(B99>0,"Address "&B99&" critical risk(s)","Continue with current approach")||||
+||||||||
+ESTIMATED PROJECT PARAMETERS||||||
+Metric|Estimate|Basis||||
+Development Time|=IF(B34="<3 months","8-12 weeks",IF(B34="3-6 months","16-24 weeks",IF(B34="6-12 months","28-48 weeks","52+ weeks")))|Based on timeline input||||
+Team Size|=IF(B87<8,"2-3 developers",IF(B87<12,"3-5 developers","5-8 developers"))|Based on complexity||||
+Training Needed|=IF(B85<=2,"2-3 weeks",IF(B85<=3,"1 week","Minimal"))|Based on team experience||||
+Risk Mitigation Effort|=IF(B99>2,"4-6 weeks",IF(B99>0,"2-3 weeks","Minimal"))|Based on risk count||||
+||||||||
+CONFIDENCE SCORE||||||
+Metric|Score|Max|Percentage||||
+Data Completeness|=COUNTA(B8:B34)|27|=B134/C134*100||||
+Pattern Match Quality|=C56|300|=B135/C135*100||||
+Risk Awareness|=IF(B99=0,100,100-(B99*10))|100|=B136/C136*100||||
+Overall Confidence|=AVERAGE(D134:D136)|100|=B137&"%"||||
+||||||||
+Recommendation Reliability||=IF(D137>=80,"High - Proceed with confidence",IF(D137>=60,"Medium - Validate assumptions","Low - Gather more information"))||||
+||||||||
+NEXT STEPS||||||
+Step|Action|Owner|Timeline|||
+1|Review and validate top 3 pattern recommendations|Architecture Team|Week 1|||
+2|Prototype selected pattern with sample data|Development Team|Week 2|||
+3|Benchmark performance against requirements|Performance Team|Week 3|||
+4|Address identified critical risks|Full Team|Week 4|||
+5|Finalize schema design and begin implementation|Development Team|Week 5+|||

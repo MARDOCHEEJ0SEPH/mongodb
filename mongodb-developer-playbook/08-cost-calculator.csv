@@ -1,0 +1,169 @@
+MongoDB Developer Playbook - MongoDB Atlas Cost Calculator||||||||
+||||||||
+CLUSTER CONFIGURATION||||||||
+Setting|Value|Notes||||||
+Cluster Tier|M30|Options: M0, M2, M5, M10, M20, M30, M40, M50, M60, M80, M100, M140, M200, M300, M400, M700||||||
+Cloud Provider|AWS|Options: AWS, Azure, GCP||||||
+Region|us-east-1|Affects pricing and latency||||||
+High Availability|Yes|3-node replica set recommended||||||
+Cluster Count|1|Number of clusters needed||||||
+||||||||
+PRICING REFERENCE TABLE (Monthly USD)||||||||
+Tier|vCPUs|RAM (GB)|Storage (GB)|Hourly Rate|Monthly Rate|Best For|||
+M0 (Free)|Shared|0.5|0.5|$0.00|$0.00|Development/Testing|||
+M2|Shared|2|2|$0.09|$9.00|Small projects|||
+M5|Shared|2|5|$0.18|$25.00|Proof of concept|||
+M10|2|2|10|$0.08|$57.00|Small production apps|||
+M20|2|4|20|$0.15|$108.00|Growing applications|||
+M30|2|8|40|$0.30|$216.00|Medium workloads|||
+M40|4|16|80|$0.60|$432.00|Production workloads|||
+M50|8|32|160|$1.20|$864.00|High-traffic apps|||
+M60|16|64|320|$2.40|$1,728.00|Large applications|||
+M80|32|128|640|$4.80|$3,456.00|Enterprise workloads|||
+M100|40|160|1000|$6.00|$4,320.00|Very large workloads|||
+M140|48|192|1000|$7.20|$5,184.00|Massive scale|||
+M200|64|256|1500|$9.60|$6,912.00|Extreme performance|||
+M300|96|384|2000|$14.40|$10,368.00|Ultra-large datasets|||
+M400|128|512|3000|$19.20|$13,824.00|Maximum performance|||
+M700|256|768|4000|$28.80|$20,736.00|Highest tier available|||
+||||||||
+CLUSTER COST CALCULATION||||||||
+Item|Calculation|Amount (USD)|||||
+Base Cluster Cost (Selected Tier)|=VLOOKUP(B5,$A$13:$G$28,6,FALSE)|=VLOOKUP(B5,$A$13:$G$28,6,FALSE)|||||
+High Availability Multiplier|=IF(B8="Yes",3,1)|=IF(B8="Yes",3,1)|||||
+Monthly Cluster Cost|=B32*B33|=B32*B33|||||
+Total for All Clusters|=B34*B9|=B34*B9|||||
+||||||||
+STORAGE CALCULATOR||||||||
+Storage Type|Amount (GB)|Price per GB/Month|Total Cost|||||
+Cluster Storage (Included)|=VLOOKUP(B5,$A$13:$G$28,4,FALSE)|$0.00|$0.00|||||
+Additional Storage|200|$0.25|=B40*C40|||||
+Backup Storage|150|$0.20|=B41*C41|||||
+Total Storage Cost||=SUM(D39:D41)|=SUM(D39:D41)|||||
+||||||||
+DATA TRANSFER CALCULATOR||||||||
+Transfer Type|Amount (GB)|Price per GB|Total Cost|||||
+Data Transfer OUT (Internet)|500|$0.09|=B47*C47|||||
+Data Transfer OUT (Same Region)|200|$0.01|=B48*C48|||||
+Data Transfer OUT (Cross Region)|100|$0.02|=B49*C49|||||
+Data Transfer IN|800|$0.00|=B50*C50|||||
+Total Data Transfer Cost||=SUM(D47:D50)|=SUM(D47:D50)|||||
+||||||||
+BACKUP & RECOVERY COSTS||||||||
+Backup Feature|Enabled?|Base Cost|Storage Cost|Total Cost||||
+Continuous Backup|Yes|$150.00|=B41*0.20|=C55+D55||||
+Snapshot Retention (30 days)|Yes|$25.00|=B41*0.10|=C56+D56||||
+Point-in-Time Restore|Yes|Included|$0.00|$0.00||||
+Total Backup Cost||=SUM(E55:E57)|=SUM(E55:E57)|||||
+||||||||
+ADDITIONAL FEATURES||||||||
+Feature|Enabled?|Monthly Cost|Notes|||||
+Advanced Security (Encryption)|Yes|$0.00|Included in all tiers|||||
+Performance Advisor|Yes|$0.00|Included|||||
+Charts (Visualization)|No|$0.00|Optional|||||
+Realm Sync|No|$0.00|Charged separately|||||
+Atlas Search|Yes|$0.60|Per hour for M30|||||
+Atlas Data Lake|No|$0.00|Query S3 data|||||
+Private Endpoints|Yes|$60.00|Per endpoint|||||
+Total Additional Features||=SUM(C63:C69)|=SUM(C63:C69)|||||
+||||||||
+SUPPORT PLAN||||||||
+Support Tier|Monthly Cost|SLA|Response Time|||||
+Developer (Free)|$0.00|No SLA|Community support|||||
+Production|$300.00|99.95%|1 hour (Urgent)|||||
+Enterprise|$1,500.00|99.995%|15 min (Critical)|||||
+Selected Support Plan|Production|=VLOOKUP(B76,$A$73:$B$75,2,FALSE)|=VLOOKUP(B76,$A$73:$B$75,2,FALSE)|||||
+||||||||
+TOTAL MONTHLY COST SUMMARY||||||||
+Category|Cost (USD)|Percentage|||||
+Cluster Cost|=B35|=B80/B88*100|||||
+Storage Cost|=D42|=B81/B88*100|||||
+Data Transfer Cost|=D51|=B82/B88*100|||||
+Backup Cost|=E58|=B83/B88*100|||||
+Additional Features|=C70|=B84/B88*100|||||
+Support Plan|=C77|=B85/B88*100|||||
+||||||||
+Total Monthly Cost|=SUM(B80:B85)|=SUM(B80:B85)|||||
+Estimated Tax (8%)|=B88*0.08|=B88*0.08|||||
+Total with Tax|=B88+B89|=B88+B89|||||
+||||||||
+ANNUAL COST PROJECTION||||||||
+Item|Monthly|Annual|Discount|Annual with Discount||||
+Cluster & Infrastructure|=B80+B81|=B93*12|0%|=B94*(1-C94)|||||
+Data Transfer|=B82|=B95*12|0%|=B96*(1-C96)|||||
+Backup & Features|=B83+B84|=B97*12|0%|=B98*(1-C98)|||||
+Support|=B85|=B99*12|10%|=B100*(1-C100)|||||
+Total Annual Cost||=SUM(D93:D100)|=SUM(D93:D100)|||||
+Avg Monthly (Annual Plan)||=D101/12|=D101/12|||||
+Savings vs Monthly||=B88*12-D101|=(B88*12-D101)/(B88*12)*100|||||
+||||||||
+SCALING SCENARIOS||||||||
+Scenario|Cluster Tier|Monthly Cost|vs Current|Recommended For||||
+Minimal (Dev/Test)|M10|=VLOOKUP("M10",$A$13:$G$28,6,FALSE)*3|=B108-B88|Development and testing||||
+Small Production|M20|=VLOOKUP("M20",$A$13:$G$28,6,FALSE)*3|=B109-B88|Small production apps (<100K users)||||
+Current Configuration|=B5|=B35|$0.00|Medium workloads (100K-500K users)||||
+Scale Up (High Traffic)|M50|=VLOOKUP("M50",$A$13:$G$28,6,FALSE)*3|=B111-B88|High traffic (500K-2M users)||||
+Enterprise Scale|M100|=VLOOKUP("M100",$A$13:$G$28,6,FALSE)*3|=B112-B88|Enterprise workloads (2M+ users)||||
+||||||||
+COST OPTIMIZATION RECOMMENDATIONS||||||||
+Optimization|Current|Optimized|Monthly Savings|Annual Savings|Priority|||
+Use M2 for development instead of M10|M10 cluster|M2 cluster|=$57-$9|=C116*12|High|||
+Reduce backup retention to 7 days|30 days|7 days|=$150*0.75|=C117*12|Medium|||
+Optimize data transfer (caching)|500 GB OUT|300 GB OUT|=200*$0.09|=C118*12|High|||
+Remove unused additional storage|200 GB|100 GB|=100*$0.25|=C119*12|Medium|||
+Downgrade support in non-critical envs|Production|Developer|=$300|=C120*12|Low|||
+Total Potential Savings||=SUM(C116:C120)|=SUM(D116:D120)|||||
+||||||||
+BUDGET TRACKING||||||||
+Budget Category|Budgeted|Actual|Variance|% Used|Status|||
+Infrastructure|$800.00|=B35|=B125-C125|=C125/B125*100|=IF(E125<=100,"✓","✗")|||
+Storage|$100.00|=D42|=B126-C126|=C126/B126*100|=IF(E126<=100,"✓","✗")|||
+Data Transfer|$50.00|=D51|=B127-C127|=C127/B127*100|=IF(E127<=100,"✓","✗")|||
+Backup|$200.00|=E58|=B128-C128|=C128/B128*100|=IF(E128<=100,"✓","✗")|||
+Support|$300.00|=C77|=B129-C129|=C129/B129*100|=IF(E129<=100,"✓","✗")|||
+Other|$100.00|=C70|=B130-C130|=C130/B130*100|=IF(E130<=100,"✓","✗")|||
+Total Budget|=SUM(B125:B130)|=SUM(C125:C130)|=B131-C131|=C131/B131*100|=IF(E131<=100,"✓ On Budget",IF(E131<=110,"⚠ Warning","✗ Over Budget"))|||
+||||||||
+COST PER USER/TRANSACTION ANALYSIS||||||||
+Metric|Value|Monthly Cost|Cost per Unit|||||
+Total Users|500000|=B88|=C136/B136|||||
+Active Users|125000|=B88|=C137/B137|||||
+Monthly Transactions|8000000|=B88|=C138/B138|||||
+Storage per User (MB)|=B40*1024/B136|=D42|=C139/B136|||||
+Cost Efficiency Rating||=IF(D138<0.0001,"Excellent",IF(D138<0.001,"Good",IF(D138<0.01,"Fair","High")))|||||
+||||||||
+MULTI-REGION DEPLOYMENT COST||||||||
+Region|Cluster Tier|Monthly Cost|Purpose|||||
+Primary: US East|M30|=VLOOKUP("M30",$A$13:$G$28,6,FALSE)*3|Main application|||||
+Secondary: EU West|M30|=VLOOKUP("M30",$A$13:$G$28,6,FALSE)*3|European users|||||
+Tertiary: AP Southeast|M20|=VLOOKUP("M20",$A$13:$G$28,6,FALSE)*3|Asian users|||||
+Cross-Region Transfer|500 GB/month|=$0.02*500|Data sync between regions|||||
+||||||||
+Total Multi-Region Cost||=SUM(C145:C148)|=SUM(C145:C148)|||||
+vs Single Region||=B150-B88|=B150-B88|||||
+Cost Increase||=(B150-B88)/B88*100|=(B150-B88)/B88*100|||||
+||||||||
+SHARDED CLUSTER COST||||||||
+Component|Quantity|Unit Cost|Total Cost|||||
+Config Servers (M10)|3|=$57|=B156*C156|||||
+Shard 1 (M30 x3)|3|=$216|=B157*C157|||||
+Shard 2 (M30 x3)|3|=$216|=B158*C158|||||
+Shard 3 (M30 x3)|3|=$216|=B159*C159|||||
+Mongos Routers (M10)|2|=$57|=B160*C160|||||
+||||||||
+Total Sharded Cluster Cost||=SUM(D156:D160)|=SUM(D156:D160)|||||
+vs Single Replica Set||=D162-B35|=D162-B35|||||
+Cost Increase for Sharding||=(D162-B35)/B35*100|=(D162-B35)/B35*100|||||
+||||||||
+ROI CALCULATOR||||||||
+Metric|Before MongoDB|After MongoDB|Improvement|Annual Value||||
+Infrastructure Cost|$180,000|=$88*12|=B168-C168|=D168||||
+Development Time (hours)|2000|1200|=B169-C169|=D169*$150||||
+Operational Overhead (hours/month)|80|40|=B170-C170|=D170*12*$100||||
+Downtime (hours/year)|24|2|=B171-C171|=D171*$10000||||
+||||||||
+Total Annual Benefit||=SUM(E168:E171)|=SUM(E168:E171)|||||
+Total Annual Cost||=$88*12|=$88*12|||||
+Net Annual Savings||=B174-B175|=B174-B175|||||
+ROI %||=B176/B175*100|=B176/B175*100|||||
+Payback Period (months)||=B175/B174*12|=B175/B174*12|||||

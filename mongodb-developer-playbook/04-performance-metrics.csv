@@ -1,0 +1,144 @@
+MongoDB Developer Playbook - Performance Metrics Dashboard||||||||||||
+||||||||||||
+QUERY LATENCY TRACKING||||||||||||
+Query Type|Collection|Avg Latency (ms)|P50 (ms)|P95 (ms)|P99 (ms)|Target (ms)|SLA Met|Trend|Samples|Optimization Priority||
+Find by ID|users|2.5|2|5|8|10|=IF(C5<=G5,"✓","✗")|↓|10000|=IF(E5>G5,"High","Low")||
+Find with filter|products|8.3|7|15|22|20|=IF(C6<=G6,"✓","✗")|→|8500|=IF(E6>G6,"High","Low")||
+Aggregation pipeline|orders|45.2|38|95|145|100|=IF(C7<=G7,"✓","✗")|↑|5000|=IF(E7>G7,"High","Low")||
+Text search|products|18.5|15|35|52|30|=IF(C8<=G8,"✓","✗")|→|3200|=IF(E8>G8,"High","Low")||
+Geospatial query|stores|12.8|10|25|38|25|=IF(C9<=G9,"✓","✗")|↓|2100|=IF(E9>G9,"High","Low")||
+Join ($lookup)|orders|68.4|55|125|180|100|=IF(C10<=G10,"✓","✗")|↑|4800|=IF(E10>G10,"High","Low")||
+Count query|reviews|15.6|12|32|48|25|=IF(C11<=G11,"✓","✗")|→|6700|=IF(E11>G11,"High","Low")||
+Update single|users|3.8|3|8|12|10|=IF(C12<=G12,"✓","✗")|↓|12000|=IF(E12>G12,"High","Low")||
+Update many|inventory|25.7|20|55|82|50|=IF(C13<=G13,"✓","✗")|→|1800|=IF(E13>G13,"High","Low")||
+Insert single|orders|4.2|3|9|15|10|=IF(C14<=G14,"✓","✗")|↓|15000|=IF(E14>G14,"High","Low")||
+Bulk insert|products|82.5|70|150|220|150|=IF(C15<=G15,"✓","✗")|→|900|=IF(E15>G15,"High","Low")||
+Delete query|sessions|6.5|5|14|21|15|=IF(C16<=G16,"✓","✗")|↓|4500|=IF(E16>G16,"High","Low")||
+||||||||||||
+Summary Statistics||||||||||||
+Total Query Types|12|=COUNTA(A5:A16)||||||||||
+Avg Latency (All)|=AVERAGE(C5:C16)|=AVERAGE(C5:C16)||||||||||
+SLA Compliance Rate|=COUNTIF(H5:H16,"✓")/COUNT(H5:H16)*100|=COUNTIF(H5:H16,"✓")/COUNT(H5:H16)*100||||||||||
+Queries Exceeding SLA|=COUNTIF(H5:H16,"✗")|=COUNTIF(H5:H16,"✗")||||||||||
+High Priority Optimizations|=COUNTIF(K5:K16,"High")|=COUNTIF(K5:K16,"High")||||||||||
+Performance Rating||=IF(B20>=95,"Excellent",IF(B20>=85,"Good",IF(B20>=70,"Fair","Poor")))||||||||||
+||||||||||||
+THROUGHPUT METRICS||||||||||||
+Time Period|Reads/sec|Writes/sec|Total Ops/sec|CPU %|Memory %|Disk IOPS|Network MB/s|Connections|Status|Capacity %||
+00:00-01:00|1200|300|=B27+C27|45|62|850|12|250|=IF(E27<80,"✓","⚠")|=E27||
+01:00-02:00|800|200|=B28+C28|32|58|600|8|180|=IF(E28<80,"✓","⚠")|=E28||
+02:00-03:00|600|150|=B29+C29|28|55|450|6|150|=IF(E29<80,"✓","⚠")|=E29||
+03:00-04:00|500|120|=B30+C30|25|52|380|5|130|=IF(E30<80,"✓","⚠")|=E30||
+04:00-05:00|550|140|=B31+C31|27|54|420|5.5|145|=IF(E31<80,"✓","⚠")|=E31||
+05:00-06:00|750|180|=B32+C32|35|59|580|7|170|=IF(E32<80,"✓","⚠")|=E32||
+06:00-07:00|1500|350|=B33+C33|52|65|920|14|280|=IF(E33<80,"✓","⚠")|=E33||
+07:00-08:00|2200|520|=B34+C34|68|72|1350|20|380|=IF(E34<80,"✓","⚠")|=E34||
+08:00-09:00|3500|850|=B35+C35|82|78|2100|32|520|=IF(E35<80,"⚠","✗")|=E35||
+09:00-10:00|4200|980|=B36+C36|88|82|2500|38|580|=IF(E36<80,"⚠","✗")|=E36||
+10:00-11:00|4800|1100|=B37+C37|92|85|2850|42|620|=IF(E37<80,"⚠","✗")|=E37||
+11:00-12:00|5200|1250|=B38+C38|95|88|3100|45|650|=IF(E38<80,"⚠","✗")|=E38||
+12:00-13:00|5500|1300|=B39+C39|96|89|3250|48|680|=IF(E39<80,"⚠","✗")|=E39||
+13:00-14:00|5300|1280|=B40+C40|94|87|3150|46|670|=IF(E40<80,"⚠","✗")|=E40||
+14:00-15:00|4900|1150|=B41+C41|90|84|2900|43|640|=IF(E41<80,"⚠","✗")|=E41||
+15:00-16:00|4500|1050|=B42+C42|86|80|2650|40|600|=IF(E42<80,"⚠","✗")|=E42||
+16:00-17:00|4200|980|=B43+C43|84|78|2500|38|580|=IF(E43<80,"⚠","✗")|=E43||
+17:00-18:00|3800|880|=B44+C44|78|75|2250|35|520|=IF(E44<80,"✓","⚠")|=E44||
+18:00-19:00|3200|750|=B45+C45|72|70|1900|30|480|=IF(E45<80,"✓","⚠")|=E45||
+19:00-20:00|2800|650|=B46+C46|65|68|1650|26|420|=IF(E46<80,"✓","⚠")|=E46||
+20:00-21:00|2400|550|=B47+C47|58|65|1400|22|380|=IF(E47<80,"✓","⚠")|=E47||
+21:00-22:00|2000|450|=B48+C48|52|62|1150|18|320|=IF(E48<80,"✓","⚠")|=E48||
+22:00-23:00|1600|380|=B49+C49|48|60|950|15|280|=IF(E49<80,"✓","⚠")|=E49||
+23:00-00:00|1400|320|=B50+C50|42|58|820|13|260|=IF(E50<80,"✓","⚠")|=E50||
+||||||||||||
+Daily Totals||||||||||||
+Peak Reads/sec|=MAX(B27:B50)|=MAX(B27:B50)||||||||||
+Peak Writes/sec|=MAX(C27:C50)|=MAX(C27:C50)||||||||||
+Peak Total Ops/sec|=MAX(D27:D50)|=MAX(D27:D50)||||||||||
+Avg Throughput|=AVERAGE(D27:D50)|=AVERAGE(D27:D50)||||||||||
+Peak CPU %|=MAX(E27:E50)|=MAX(E27:E50)||||||||||
+Peak Memory %|=MAX(F27:F50)|=MAX(F27:F50)||||||||||
+Peak Connections|=MAX(I27:I50)|=MAX(I27:I50)||||||||||
+Hours Above 80% CPU|=COUNTIF(E27:E50,">80")|=COUNTIF(E27:E50,">80")||||||||||
+System Health||=IF(B59<4,"✓ Good",IF(B59<8,"⚠ Monitor","✗ Critical"))||||||||||
+||||||||||||
+SLA COMPLIANCE CALCULATOR||||||||||||
+SLA Metric|Target|Current|Compliance %|Status|Monthly Downtime|Incident Count|||
+Availability|99.95%|99.97%|=C64/B64*100|=IF(D64>=100,"✓","✗")|=720*(1-C64/100)|0|||
+Read Latency P95|<50ms|45ms|=IF(C65<B65,B65/C65*100,C65/B65*100)|=IF(C65<=B65,"✓","✗")|N/A|2|||
+Write Latency P95|<100ms|92ms|=IF(C66<B66,B66/C66*100,C66/B66*100)|=IF(C66<=B66,"✓","✗")|N/A|1|||
+Error Rate|<0.1%|0.05%|=IF(C67<B67,B67/C67*100,C67/B67*100)|=IF(C67<=B67,"✓","✗")|N/A|3|||
+Response Time|<200ms|185ms|=IF(C68<B68,B68/C68*100,C68/B68*100)|=IF(C68<=B68,"✓","✗")|N/A|0|||
+||||||||||||
+Overall SLA Compliance|=COUNTIF(E64:E68,"✓")/5*100|=COUNTIF(E64:E68,"✓")/5*100||||||||||
+SLA Status||=IF(B70=100,"✓ All SLAs Met",IF(B70>=80,"⚠ Some Issues","✗ SLA Breach"))||||||||||
+Total Incidents|=SUM(G64:G68)|=SUM(G64:G68)||||||||||
+||||||||||||
+PERCENTILE CALCULATIONS||||||||||||
+Query Type|P50|P75|P90|P95|P99|Mean|Std Dev|Sample Size|||
+User Queries|15|28|52|78|125|=AVERAGE(B76:F76)|=STDEV(B76:F76)|50000|||
+Product Queries|12|22|45|68|110|=AVERAGE(B77:F77)|=STDEV(B77:F77)|35000|||
+Order Queries|25|48|88|132|205|=AVERAGE(B78:F78)|=STDEV(B78:F78)|28000|||
+Search Queries|18|35|65|95|150|=AVERAGE(B79:F79)|=STDEV(B79:F79)|22000|||
+Analytics Queries|80|150|280|420|650|=AVERAGE(B80:F80)|=STDEV(B80:F80)|8000|||
+||||||||||||
+Performance Rating by Percentile||||||||||||
+Query Type|P95 Target|P95 Actual|P95 Status|P99 Target|P99 Actual|P99 Status|||
+User Queries|100|78|=IF(F83<=E83,"✓ Good","✗ Slow")|150|125|=IF(G83<=F83,"✓ Good","✗ Slow")|||
+Product Queries|80|68|=IF(F84<=E84,"✓ Good","✗ Slow")|120|110|=IF(G84<=F84,"✓ Good","✗ Slow")|||
+Order Queries|150|132|=IF(F85<=E85,"✓ Good","✗ Slow")|250|205|=IF(G85<=F85,"✓ Good","✗ Slow")|||
+Search Queries|120|95|=IF(F86<=E86,"✓ Good","✗ Slow")|200|150|=IF(G86<=F86,"✓ Good","✗ Slow")|||
+Analytics Queries|500|420|=IF(F87<=E87,"✓ Good","✗ Slow")|800|650|=IF(G87<=F87,"✓ Good","✗ Slow")|||
+||||||||||||
+BOTTLENECK ANALYSIS||||||||||||
+Component|Utilization %|Threshold %|Status|Bottleneck Score|Impact|Action Required|Priority|||
+CPU|88|80|=IF(B92>C92,"✗ High","✓ OK")|=IF(B92>C92,(B92-C92)*2,0)|=IF(E92>20,"Critical",IF(E92>10,"High","Low"))|=IF(F92="Critical","Scale up","Monitor")|=IF(F92="Critical","High","Medium")|||
+Memory|85|80|=IF(B93>C93,"✗ High","✓ OK")|=IF(B93>C93,(B93-C93)*2,0)|=IF(E93>20,"Critical",IF(E93>10,"High","Low"))|=IF(F93="Critical","Scale up","Monitor")|=IF(F93="Critical","High","Medium")|||
+Disk I/O|72|75|=IF(B94>C94,"✗ High","✓ OK")|=IF(B94>C94,(B94-C94)*2,0)|=IF(E94>20,"Critical",IF(E94>10,"High","Low"))|=IF(F94="Critical","Scale up","Monitor")|=IF(F94="Critical","High","Medium")|||
+Network|65|70|=IF(B95>C95,"✗ High","✓ OK")|=IF(B95>C95,(B95-C95)*2,0)|=IF(E95>20,"Critical",IF(E95>10,"High","Low"))|=IF(F95="Critical","Scale up","Monitor")|=IF(F95="Critical","High","Medium")|||
+Connections|68|75|=IF(B96>C96,"✗ High","✓ OK")|=IF(B96>C96,(B96-C96)*2,0)|=IF(E96>20,"Critical",IF(E96>10,"High","Low"))|=IF(F96="Critical","Scale up","Monitor")|=IF(F96="Critical","High","Medium")|||
+Lock Contention|15|20|=IF(B97>C97,"✗ High","✓ OK")|=IF(B97>C97,(B97-C97)*2,0)|=IF(E97>20,"Critical",IF(E97>10,"High","Low"))|=IF(F97="Critical","Optimize queries","Monitor")|=IF(F97="Critical","High","Medium")|||
+||||||||||||
+Total Bottleneck Score|=SUM(E92:E97)|=SUM(E92:E97)||||||||||
+System Status||=IF(B99<20,"✓ Healthy",IF(B99<40,"⚠ Degraded","✗ Critical"))||||||||||
+Critical Issues|=COUNTIF(F92:F97,"Critical")|=COUNTIF(F92:F97,"Critical")||||||||||
+||||||||||||
+INDEX PERFORMANCE||||||||||||
+Collection|Index Name|Hits|Misses|Hit Rate %|Size (MB)|Operations|Efficiency Score|||
+users|idx_email|125000|2500|=C105/(C105+D105)*100|5.2|127500|=E105*0.7+(100-F105/100)*0.3|||
+users|idx_username|98000|1500|=C106/(C106+D106)*100|4.8|99500|=E106*0.7+(100-F106/100)*0.3|||
+products|idx_category|85000|8500|=C107/(C107+D107)*100|8.5|93500|=E107*0.7+(100-F107/100)*0.3|||
+products|idx_price|72000|12000|=C108/(C108+D108)*100|6.2|84000|=E108*0.7+(100-F108/100)*0.3|||
+orders|idx_user_date|145000|3000|=C109/(C109+D109)*100|15.8|148000|=E109*0.7+(100-F109/100)*0.3|||
+orders|idx_status|95000|15000|=C110/(C110+D110)*100|8.2|110000|=E110*0.7+(100-F110/100)*0.3|||
+reviews|idx_product|168000|12000|=C111/(C111+D111)*100|22.5|180000|=E111*0.7+(100-F111/100)*0.3|||
+inventory|idx_sku|82000|1000|=C112/(C112+D112)*100|5.5|83000|=E112*0.7+(100-F112/100)*0.3|||
+||||||||||||
+Total Index Operations|=SUM(G105:G112)|=SUM(G105:G112)||||||||||
+Avg Hit Rate|=AVERAGE(E105:E112)|=AVERAGE(E105:E112)||||||||||
+Total Index Size|=SUM(F105:F112)|=SUM(F105:F112)||||||||||
+Avg Efficiency|=AVERAGE(H105:H112)|=AVERAGE(H105:H112)||||||||||
+Index Health||=IF(B115>=90,"✓ Excellent",IF(B115>=80,"Good",IF(B115>=70,"Fair","Poor")))||||||||||
+||||||||||||
+CACHE PERFORMANCE||||||||||||
+Cache Layer|Hits|Misses|Hit Rate %|Evictions|Memory Used (GB)|Status|Optimization|||
+Application Cache|2500000|180000|=B121/(B121+C121)*100|15000|2.5|=IF(D121>=90,"✓","⚠")|=IF(D121<90,"Increase size","OK")|||
+MongoDB Cache|8500000|520000|=B122/(B122+C122)*100|45000|8.2|=IF(D122>=90,"✓","⚠")|=IF(D122<90,"Increase RAM","OK")|||
+Redis Cache|12000000|380000|=B123/(B123+C123)*100|22000|4.8|=IF(D123>=90,"✓","⚠")|=IF(D123<90,"Optimize TTL","OK")|||
+CDN Cache|45000000|1200000|=B124/(B124+C124)*100|85000|N/A|=IF(D124>=90,"✓","⚠")|=IF(D124<90,"Review rules","OK")|||
+||||||||||||
+Total Cache Hits|=SUM(B121:B124)|=SUM(B121:B124)||||||||||
+Overall Hit Rate|=B126/(B126+SUM(C121:C124))*100|=B126/(B126+SUM(C121:C124))*100||||||||||
+Cache Effectiveness||=IF(B127>=95,"Excellent",IF(B127>=85,"Good",IF(B127>=75,"Fair","Poor")))||||||||||
+||||||||||||
+SLOW QUERY LOG||||||||||||
+Query Pattern|Execution Time (ms)|Examined Docs|Returned Docs|Index Used|Execution Count|Total Time (s)|Priority|||
+db.products.find({category: "electronics"})|125|15000|1500|No|850|=B132*C132/1000|=IF(B132>100,"High","Low")|||
+db.orders.aggregate([{$lookup...}])|420|85000|2500|Partial|320|=B133*C133/1000|=IF(B133>100,"High","Low")|||
+db.reviews.find({rating: {$gte: 4}})|85|250000|125000|No|1200|=B134*C134/1000|=IF(B134>100,"High","Low")|||
+db.users.find({lastLogin: {$gte...}})|65|50000|8500|Yes|2400|=B135*C135/1000|=IF(B135>100,"High","Low")|||
+db.analytics.aggregate([{$group...}])|580|1200000|500|Partial|180|=B136*C136/1000|=IF(B136>100,"High","Low")|||
+||||||||||||
+Total Slow Queries|5|=COUNTA(A132:A136)||||||||||
+Queries Without Index|=COUNTIF(E132:E136,"No")|=COUNTIF(E132:E136,"No")||||||||||
+Total Slow Query Time|=SUM(G132:G136)|=SUM(G132:G136)||||||||||
+Optimization Potential|=B141*0.8|=B141*0.8|Assumes 80% improvement with indexes|||||||||

@@ -1,0 +1,82 @@
+MongoDB Developer Playbook - Executive Dashboard||||||||
+||||||||
+PROJECT INFORMATION||||||||
+Field|Value|Status|Target|Notes||||
+Project Name|E-Commerce Platform Migration||||||
+Project Owner|Sarah Chen||||||
+Start Date|2025-01-15||||||
+Target Completion|2025-06-30||||||
+Current Phase|Development||||||
+Overall Status|On Track||||||
+||||||||
+OVERALL PROGRESS METRICS||||||||
+Metric|Current|Target|Achievement %|Status|Trend|||
+Total Tasks|120|120|100%|Complete||||
+Completed Tasks|72|120|=B12/C12*100|=IF(D12>=90,"✓",IF(D12>=70,"⚠","✗"))||||
+In Progress|28|0|=B13/C13*100|=IF(D13>30,"⚠","✓")||||
+Not Started|20|0|=B14/C14*100|=IF(D14>20,"✗","✓")||||
+Blocked Tasks|0|0|=IF(B15=0,"✓","✗")|✓||||
+Overall Completion|=B12/A12*100|100|=B16/C16*100|=IF(D16>=90,"✓",IF(D16>=70,"⚠","✗"))||||
+||||||||
+PHASE COMPLETION TRACKING||||||||
+Phase|Total Tasks|Completed|In Progress|Not Started|% Complete|Status||
+Planning|25|25|0|0|=C21/B21*100|=IF(F21=100,"✓","⚠")||
+Development|45|28|15|2|=C22/B22*100|=IF(F22>=70,"✓","⚠")||
+Testing|30|12|10|8|=C23/B23*100|=IF(F23>=50,"✓","✗")||
+Deployment|12|5|3|4|=C24/B24*100|=IF(F24>=30,"⚠","✗")||
+Operations|8|2|0|6|=C25/B25*100|=IF(F25>=20,"⚠","✗")||
+Total|=SUM(B21:B25)|=SUM(C21:C25)|=SUM(D21:D25)|=SUM(E21:E25)|=C26/B26*100|=IF(F26>=80,"✓",IF(F26>=60,"⚠","✗"))||
+||||||||
+RISK INDICATORS||||||||
+Risk Category|Count|Severity|Impact Score|Status|Mitigation Status|||
+Performance|3|High|=B31*3|=IF(D31>=6,"✗","✓")|In Progress|||
+Security|1|Medium|=B32*2|=IF(D32>=4,"⚠","✓")|Completed|||
+Data Migration|2|High|=B33*3|=IF(D33>=6,"✗","✓")|Planning|||
+Resource Availability|1|Low|=B34*1|=IF(D34>=2,"⚠","✓")|Monitoring|||
+Budget Overrun|0|None|=B35*0|=IF(D35>0,"✗","✓")|N/A|||
+Total Risk Score|=SUM(B31:B35)||=SUM(D31:D35)|=IF(D36>15,"Critical",IF(D36>8,"High","Moderate"))|Overall: Good|||
+||||||||
+PERFORMANCE SUMMARY||||||||
+Metric|Current Value|Target|Delta|Status||||
+Avg Query Latency (ms)|12|15|=C41-B41|=IF(B41<=C41,"✓","✗")||||
+Throughput (ops/sec)|8500|8000|=B42-C42|=IF(B42>=C42,"✓","✗")||||
+SLA Uptime %|99.95|99.9|=B43-C43|=IF(B43>=C43,"✓","✗")||||
+Index Hit Rate %|94|90|=B44-C44|=IF(B44>=C44,"✓","✗")||||
+Cache Hit Rate %|88|85|=B45-C45|=IF(B45>=C45,"✓","✗")||||
+Performance Score|=AVERAGE(B41:B45)|=AVERAGE(C41:C45)|=B46-C46|=IF(B46>=C46,"Excellent",IF(B46>=C46*0.9,"Good","Needs Work"))||||
+||||||||
+BUDGET OVERVIEW||||||||
+Category|Budgeted|Actual|Variance|% Used|Status|||
+Infrastructure|$120,000|$98,500|=B51-C51|=C51/B51*100|=IF(E51<=100,"✓","✗")|||
+Development|$200,000|$165,000|=B52-C52|=C52/B52*100|=IF(E52<=100,"✓","✗")|||
+Testing & QA|$50,000|$42,000|=B53-C53|=C53/B53*100|=IF(E53<=100,"✓","✗")|||
+Training|$25,000|$18,500|=B54-C54|=C54/B54*100|=IF(E54<=100,"✓","✗")|||
+Contingency|$30,000|$5,000|=B55-C55|=C55/B55*100|=IF(E55<=100,"✓","✗")|||
+Total|=SUM(B51:B55)|=SUM(C51:C55)|=B56-C56|=C56/B56*100|=IF(E56<=100,"On Budget",IF(E56<=110,"Warning","Over Budget"))|||
+||||||||
+TEAM VELOCITY||||||||
+Sprint|Story Points Planned|Story Points Completed|Velocity|Efficiency %||||
+Sprint 1|32|28|28|=C61/B61*100||||
+Sprint 2|34|32|32|=C62/B62*100||||
+Sprint 3|36|34|34|=C63/B63*100||||
+Sprint 4|38|36|36|=C64/B64*100||||
+Sprint 5|40|38|38|=C65/B65*100||||
+Average|=AVERAGE(B61:B65)|=AVERAGE(C61:C65)|=AVERAGE(D61:D65)|=D66/B66*100||||
+Trend|||||=IF(D66>32,"Increasing","Stable")||||
+||||||||
+KEY MILESTONES||||||||
+Milestone|Target Date|Actual Date|Status|Days Variance||||
+Requirements Complete|2025-02-15|2025-02-14|✓|=C72-B72||||
+Schema Design Approved|2025-03-01|2025-03-02|✓|=C73-B73||||
+Development 50%|2025-04-15|2025-04-20|⚠|=C74-B74||||
+Testing Complete|2025-06-01||In Progress|||||
+Go-Live|2025-06-30||Pending|||||
+||||||||
+QUALITY METRICS||||||||
+Metric|Count|Target|Status|||||
+Code Coverage %|87|80|=IF(B81>=C81,"✓","✗")|||||
+Critical Bugs|2|0|=IF(B82<=C82,"✓","✗")|||||
+High Priority Bugs|5|5|=IF(B83<=C83,"✓","✗")|||||
+Medium Priority Bugs|12|20|=IF(B84<=C84,"✓","✗")|||||
+Technical Debt Items|18|15|=IF(B85<=C85,"⚠","✓")|||||
+Quality Score|=100-(B82*10+B83*5+B84*2+B85*1)/10|90|=IF(B86>=C86,"Excellent",IF(B86>=80,"Good","Needs Improvement"))|||||

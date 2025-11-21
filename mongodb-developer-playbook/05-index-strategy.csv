@@ -1,0 +1,161 @@
+MongoDB Developer Playbook - Index Strategy & Planning||||||||||
+||||||||||
+CURRENT INDEXES INVENTORY||||||||||
+Collection|Index Name|Fields|Type|Size (MB)|Cardinality|Created Date|Last Used|Usage Count (30d)|Hit Rate %|Status
+users|_id_|_id|Single/Default|2.5|High|2025-01-15|2025-03-20|2500000|100|✓ Active
+users|idx_email|email|Single/Unique|3.2|High|2025-01-15|2025-03-20|850000|98|✓ Active
+users|idx_username|username|Single/Unique|2.8|High|2025-01-15|2025-03-20|520000|95|✓ Active
+users|idx_lastLogin|lastLogin|Single|2.2|Medium|2025-02-01|2025-03-20|185000|82|✓ Active
+users|idx_location|location|Geospatial|4.5|High|2025-02-10|2025-03-18|42000|65|⚠ Review
+products|_id_|_id|Single/Default|1.8|High|2025-01-15|2025-03-20|1800000|100|✓ Active
+products|idx_category|category|Single|2.5|Low|2025-01-15|2025-03-20|650000|88|✓ Active
+products|idx_category_price|category, price|Compound|4.2|Medium|2025-01-20|2025-03-20|420000|92|✓ Active
+products|idx_name_text|name, description|Text|12.8|High|2025-01-22|2025-03-20|280000|78|⚠ Review
+products|idx_tags|tags|Multi-key|5.5|High|2025-02-05|2025-03-15|95000|72|⚠ Review
+products|idx_sku|sku|Single/Unique|1.5|High|2025-01-15|2025-03-20|320000|99|✓ Active
+orders|_id_|_id|Single/Default|8.5|High|2025-01-15|2025-03-20|4200000|100|✓ Active
+orders|idx_userId|userId|Single|5.2|High|2025-01-15|2025-03-20|950000|94|✓ Active
+orders|idx_user_date|userId, orderDate|Compound|8.8|High|2025-01-20|2025-03-20|1250000|96|✓ Active
+orders|idx_status|status|Single|3.2|Low|2025-01-20|2025-03-20|580000|86|✓ Active
+orders|idx_date|orderDate|Single|4.5|Medium|2025-01-15|2025-03-18|320000|78|⚠ Review
+orders|idx_total|total|Single|3.8|Medium|2025-02-01|2025-02-28|8500|12|✗ Unused
+reviews|_id_|_id|Single/Default|12.5|High|2025-02-15|2025-03-20|5800000|100|✓ Active
+reviews|idx_productId|productId|Single|8.2|High|2025-02-15|2025-03-20|1850000|92|✓ Active
+reviews|idx_product_rating|productId, rating|Compound|10.5|Medium|2025-02-18|2025-03-20|980000|88|✓ Active
+reviews|idx_userId|userId|Single|7.8|High|2025-02-15|2025-03-19|450000|84|✓ Active
+reviews|idx_createdAt|createdAt|Single|6.5|Medium|2025-02-15|2025-03-10|120000|68|⚠ Review
+inventory|_id_|_id|Single/Default|1.2|High|2025-01-15|2025-03-20|850000|100|✓ Active
+inventory|idx_sku|sku|Single/Unique|1.5|High|2025-01-15|2025-03-20|520000|99|✓ Active
+inventory|idx_warehouse|warehouseId|Single|1.8|Medium|2025-01-20|2025-03-20|280000|91|✓ Active
+inventory|idx_product|productId|Single|1.6|High|2025-01-15|2025-03-20|380000|95|✓ Active
+||||||||||
+SUMMARY STATISTICS||||||||||
+Total Indexes|26|=COUNTA(A5:A30)||||||||
+Total Size (MB)|=SUM(E5:E30)|=SUM(E5:E30)||||||||
+Active Indexes|=COUNTIF(K5:K30,"✓ Active")|=COUNTIF(K5:K30,"✓ Active")||||||||
+Indexes to Review|=COUNTIF(K5:K30,"⚠ Review")|=COUNTIF(K5:K30,"⚠ Review")||||||||
+Unused Indexes|=COUNTIF(K5:K30,"✗ Unused")|=COUNTIF(K5:K30,"✗ Unused")||||||||
+Avg Hit Rate|=AVERAGE(J5:J30)|=AVERAGE(J5:J30)||||||||
+Index Health Score|=100-(B36*2+B37*5)|=100-(B36*2+B37*5)||||||||
+Overall Status||=IF(B38>=90,"✓ Excellent",IF(B38>=75,"Good",IF(B38>=60,"Fair","Poor")))||||||||
+||||||||||
+PROPOSED INDEXES||||||||||
+Collection|Proposed Index|Fields|Type|Reason|Expected Size (MB)|Priority|Estimated Impact|Implementation Status||
+products|idx_category_price_stock|category, price, stock|Compound|Cover frequent filter combination|5.5|High|=IF(G45="High","↑↑↑",IF(G45="Medium","↑↑","↑"))|Planned||
+orders|idx_user_status_date|userId, status, orderDate|Compound|Optimize order history queries|12.5|High|=IF(G46="High","↑↑↑",IF(G46="Medium","↑↑","↑"))|In Progress||
+reviews|idx_product_date_rating|productId, createdAt, rating|Compound|Support time-based review queries|14.2|Medium|=IF(G47="High","↑↑↑",IF(G47="Medium","↑↑","↑"))|Planned||
+users|idx_email_status|email, accountStatus|Compound|Login and account queries|3.8|Medium|=IF(G48="High","↑↑↑",IF(G48="Medium","↑↑","↑"))|Planned||
+products|idx_category_featured|category, featured|Compound|Homepage and category pages|4.2|Low|=IF(G49="High","↑↑↑",IF(G49="Medium","↑↑","↑"))|Backlog||
+orders|idx_date_status|orderDate, status|Compound|Admin reporting queries|8.5|Medium|=IF(G50="High","↑↑↑",IF(G50="Medium","↑↑","↑"))|Planned||
+inventory|idx_product_warehouse_stock|productId, warehouseId, stock|Compound|Inventory availability checks|2.8|High|=IF(G51="High","↑↑↑",IF(G51="Medium","↑↑","↑"))|In Progress||
+users|idx_lastLogin_status|lastLogin, accountStatus|Compound|Inactive user cleanup|3.2|Low|=IF(G52="High","↑↑↑",IF(G52="Medium","↑↑","↑"))|Backlog||
+products|idx_price_rating|price, averageRating|Compound|Sort by price and rating|6.5|Medium|=IF(G53="High","↑↑↑",IF(G53="Medium","↑↑","↑"))|Planned||
+reviews|idx_rating_helpful|rating, helpfulCount|Compound|Show top helpful reviews|9.8|Low|=IF(G54="High","↑↑↑",IF(G54="Medium","↑↑","↑"))|Backlog||
+||||||||||
+Proposed Index Summary||||||||||
+Total Proposed|10|=COUNTA(A45:A54)||||||||
+High Priority|=COUNTIF(G45:G54,"High")|=COUNTIF(G45:G54,"High")||||||||
+Medium Priority|=COUNTIF(G45:G54,"Medium")|=COUNTIF(G45:G54,"Medium")||||||||
+Low Priority|=COUNTIF(G45:G54,"Low")|=COUNTIF(G45:G54,"Low")||||||||
+Expected Total Size|=SUM(F45:F54)|=SUM(F45:F54)||||||||
+In Progress|=COUNTIF(I45:I54,"In Progress")|=COUNTIF(I45:I54,"In Progress")||||||||
+||||||||||
+COMPOUND INDEX BUILDER||||||||||
+Index Component|Field Name|Sort Order|Selectivity|Included?|Weight|Score|Notes||
+Field 1|userId|Ascending|High|Yes|5|=IF(E66="Yes",D66*F66,0)|Most selective field||
+Field 2|orderDate|Descending|Medium|Yes|4|=IF(E67="Yes",D67*F67,0)|Second level filter||
+Field 3|status|Ascending|Low|Yes|3|=IF(E68="Yes",D68*F68,0)|Common filter||
+Field 4|total|Ascending|Medium|No|2|=IF(E69="Yes",D69*F69,0)|Sort field||
+Field 5|||||||Optional||
+||||||||||
+Index Configuration||||||||||
+Collection Name|orders|||||||||
+Index Name|idx_user_date_status_total|||||||||
+Index Definition|{ userId: 1, orderDate: -1, status: 1 }|||||||||
+Estimated Size (MB)|15.5|||||||||
+Selectivity Score|=SUM(G66:G70)|=SUM(G66:G70)||||||||
+Index Quality||=IF(B78>=30,"Excellent",IF(B78>=20,"Good",IF(B78>=10,"Fair","Poor")))||||||||
+Recommendation||=IF(B78>=20,"✓ Create this index",IF(B78>=10,"⚠ Review design","✗ Reconsider"))||||||||
+||||||||||
+INDEX OVERHEAD CALCULATOR||||||||||
+Collection|Doc Count|Avg Doc Size (KB)|Data Size (GB)|Index Count|Avg Index Size (MB)|Total Index Size (GB)|Overhead %|Status|
+users|500000|5|=B84*C84/1024/1024|5|=AVERAGE(E5:E9)|=F84*E84/1024|=G84/D84*100|=IF(H84<30,"✓","⚠")|
+products|100000|15|=B85*C85/1024/1024|6|=AVERAGE(E10:E15)|=F85*E85/1024|=G85/D85*100|=IF(H85<30,"✓","⚠")|
+orders|2000000|8|=B86*C86/1024/1024|6|=AVERAGE(E16:E21)|=F86*E86/1024|=G86/D86*100|=IF(H86<30,"✓","⚠")|
+reviews|5000000|2|=B87*C87/1024/1024|5|=AVERAGE(E22:E26)|=F87*E87/1024|=G87/D87*100|=IF(H87<30,"✓","⚠")|
+inventory|100000|3|=B88*C88/1024/1024|4|=AVERAGE(E27:E30)|=F88*E88/1024|=G88/D88*100|=IF(H88<30,"✓","⚠")|
+||||||||||
+Total Data Size (GB)|=SUM(D84:D88)|=SUM(D84:D88)||||||||
+Total Index Size (GB)|=SUM(G84:G88)|=SUM(G84:G88)||||||||
+Overall Overhead %|=B91/B90*100|=B91/B90*100||||||||
+Overhead Rating||=IF(B92<25,"✓ Excellent",IF(B92<35,"Good",IF(B92<50,"Fair","High")))||||||||
+||||||||||
+INDEX USAGE STATISTICS (Last 30 Days)||||||||||
+Collection|Index Name|Queries Using Index|Avg Improvement (ms)|Total Time Saved (min)|ROI Score|Maintenance Cost|Net Benefit||
+users|idx_email|850000|45|=B98*C98/60000|=D98/F98|Low|=IF(E98>100,"High",IF(E98>50,"Medium","Low"))||
+users|idx_username|520000|42|=B99*C99/60000|=D99/F99|Low|=IF(E99>100,"High",IF(E99>50,"Medium","Low"))||
+products|idx_category_price|420000|65|=B100*C100/60000|=D100/F100|Medium|=IF(E100>100,"High",IF(E100>50,"Medium","Low"))||
+products|idx_name_text|280000|95|=B101*C101/60000|=D101/F101|High|=IF(E101>100,"High",IF(E101>50,"Medium","Low"))||
+orders|idx_user_date|1250000|55|=B102*C102/60000|=D102/F102|Medium|=IF(E102>100,"High",IF(E102>50,"Medium","Low"))||
+orders|idx_status|580000|38|=B103*C103/60000|=D103/F103|Low|=IF(E103>100,"High",IF(E103>50,"Medium","Low"))||
+reviews|idx_product_rating|980000|48|=B104*C104/60000|=D104/F104|Medium|=IF(E104>100,"High",IF(E104>50,"Medium","Low"))||
+inventory|idx_sku|520000|12|=B105*C105/60000|=D105/F105|Low|=IF(E105>100,"High",IF(E105>50,"Medium","Low"))||
+||||||||||
+Total Queries Served|=SUM(B98:B105)|=SUM(B98:B105)||||||||
+Total Time Saved (hours)|=SUM(D98:D105)/60|=SUM(D98:D105)/60||||||||
+Avg ROI Score|=AVERAGE(E98:E105)|=AVERAGE(E98:E105)||||||||
+High ROI Indexes|=COUNTIF(E98:E105,">100")|=COUNTIF(E98:E105,">100")||||||||
+||||||||||
+COVERAGE ANALYSIS||||||||||
+Query Pattern|Index Used|Coverage Type|Fields Covered|Fields Examined|Coverage %|Performance|Optimization Needed|
+Find by email|idx_email|Full|1|1|=D114/E114*100|Excellent|=IF(F114<100,"Yes","No")|
+Find by category and price|idx_category_price|Full|2|2|=D115/E115*100|Excellent|=IF(F115<100,"Yes","No")|
+Find user orders by date|idx_user_date|Full|2|2|=D116/E116*100|Excellent|=IF(F116<100,"Yes","No")|
+Find products with text search|idx_name_text|Partial|2|4|=D117/E117*100|Good|=IF(F117<100,"Yes","No")|
+Aggregate orders by status|idx_status|Partial|1|3|=D118/E118*100|Fair|=IF(F118<100,"Yes","No")|
+Find reviews by product and rating|idx_product_rating|Full|2|2|=D119/E119*100|Excellent|=IF(F119<100,"Yes","No")|
+Complex order aggregation|Multiple indexes|Partial|4|8|=D120/E120*100|Fair|=IF(F120<100,"Yes","No")|
+Find inventory by SKU|idx_sku|Full|1|1|=D121/E121*100|Excellent|=IF(F121<100,"Yes","No")|
+||||||||||
+Fully Covered Queries|=COUNTIF(C114:C121,"Full")|=COUNTIF(C114:C121,"Full")||||||||
+Partially Covered Queries|=COUNTIF(C114:C121,"Partial")|=COUNTIF(C114:C121,"Partial")||||||||
+Avg Coverage %|=AVERAGE(F114:F121)|=AVERAGE(F114:F121)||||||||
+Queries Needing Optimization|=COUNTIF(H114:H121,"Yes")|=COUNTIF(H114:H121,"Yes")||||||||
+Coverage Health||=IF(B126>=80,"✓ Excellent",IF(B126>=60,"Good",IF(B126>=40,"Fair","Poor")))||||||||
+||||||||||
+INDEX MAINTENANCE SCHEDULE||||||||||
+Collection|Index Name|Last Rebuild|Next Rebuild|Fragmentation %|Status|Action|Priority||
+users|idx_email|2025-03-01|2025-06-01|12|=IF(E132<20,"✓","⚠")|=IF(E132>20,"Rebuild","Monitor")|=IF(E132>20,"High","Low")||
+products|idx_category_price|2025-02-15|2025-05-15|18|=IF(E133<20,"✓","⚠")|=IF(E133>20,"Rebuild","Monitor")|=IF(E133>20,"High","Low")||
+orders|idx_user_date|2025-03-10|2025-06-10|8|=IF(E134<20,"✓","⚠")|=IF(E134>20,"Rebuild","Monitor")|=IF(E134>20,"High","Low")||
+reviews|idx_product_rating|2025-03-05|2025-06-05|25|=IF(E135<20,"✓","⚠")|=IF(E135>20,"Rebuild","Monitor")|=IF(E135>20,"High","Low")||
+products|idx_name_text|2025-02-20|2025-05-20|32|=IF(E136<20,"✓","⚠")|=IF(E136>20,"Rebuild","Monitor")|=IF(E136>20,"High","Low")||
+||||||||||
+Indexes Needing Rebuild|=COUNTIF(E132:E136,">20")|=COUNTIF(E132:E136,">20")||||||||
+Avg Fragmentation|=AVERAGE(E132:E136)|=AVERAGE(E132:E136)||||||||
+Maintenance Health||=IF(B140<15,"✓ Good",IF(B140<25,"⚠ Schedule Maintenance","✗ Urgent"))||||||||
+||||||||||
+INDEX STRATEGY RECOMMENDATIONS||||||||||
+Recommendation|Priority|Estimated Impact|Effort|Status|Owner|Target Date|||
+Drop unused index: orders.idx_total|High|↓ 3.8 MB, ↑ Write performance|Low|=IF(C145="High","Approved","Pending")|DBA Team|2025-04-01|||
+Create compound index: products.idx_category_price_stock|High|↑↑ 40% faster product queries|Medium|=IF(C146="High","Approved","Pending")|DBA Team|2025-04-05|||
+Rebuild fragmented index: products.idx_name_text|Medium|↑ 15% query performance|Low|=IF(C147="High","Approved","Pending")|DBA Team|2025-04-10|||
+Convert to partial index: users.idx_location (active users only)|Medium|↓ 30% index size|Medium|=IF(C148="High","Approved","Pending")|DBA Team|2025-04-15|||
+Add TTL index on sessions collection|High|Auto-cleanup old sessions|Low|=IF(C149="High","Approved","Pending")|DBA Team|2025-04-03|||
+Review and optimize text index weights|Low|↑ Search relevance|High|=IF(C150="High","Approved","Pending")|Backend Team|2025-04-20|||
+Implement covered queries for top 10 queries|High|↑↑↑ 60% query performance|High|=IF(C151="High","Approved","Pending")|Backend Team|2025-04-30|||
+Create sparse index for optional fields|Low|↓ Index size|Low|=IF(C152="High","Approved","Pending")|DBA Team|2025-05-01|||
+||||||||||
+Total Recommendations|8|=COUNTA(A145:A152)||||||||
+High Priority|=COUNTIF(B145:B152,"High")|=COUNTIF(B145:B152,"High")||||||||
+Approved Actions|=COUNTIF(E145:E152,"Approved")|=COUNTIF(E145:E152,"Approved")||||||||
+||||||||||
+PARTIAL INDEX CANDIDATES||||||||||
+Collection|Field|Filter Condition|Current Size (MB)|Estimated Partial Size (MB)|Savings|Selectivity|Recommendation||
+users|location|{ accountStatus: "active" }|4.5|3.2|=D160-E160|85%|=IF(G160>70,"✓ Convert","Review")||
+orders|orderDate|{ status: { $ne: "cancelled" } }|4.5|4.1|=D161-E161|92%|=IF(G161>70,"✓ Convert","Review")||
+products|featured|{ active: true }|2.8|2.1|=D162-E162|75%|=IF(G162>70,"✓ Convert","Review")||
+reviews|createdAt|{ status: "approved" }|6.5|5.2|=D163-E163|80%|=IF(G163>70,"✓ Convert","Review")||
+||||||||||
+Total Potential Savings|=SUM(F160:F163)|=SUM(F160:F163)||||||||
+Recommended Conversions|=COUNTIF(H160:H163,"✓ Convert")|=COUNTIF(H160:H163,"✓ Convert")||||||||

@@ -1,0 +1,164 @@
+MongoDB Developer Playbook - Capacity Planning & Resource Forecasting||||||||||
+||||||||||
+CURRENT METRICS (Baseline)||||||||||
+Metric|Current Value|Unit|Collection Date|Trend|Target|Status||||
+Total Documents|75000000|documents|2025-03-20|↑|100000000|=IF(B5<F5,"✓","⚠")||||
+Total Data Size|450|GB|2025-03-20|↑|600|=IF(B6<F6,"✓","⚠")||||
+Index Size|135|GB|2025-03-20|↑|180|=IF(B7<F7,"✓","⚠")||||
+Total Storage Used|585|GB|2025-03-20|↑|780|=IF(B8<F8,"✓","⚠")||||
+Avg Document Size|6|KB|2025-03-20|→|6|=IF(B9<=F9,"✓","⚠")||||
+Daily Write Operations|2500000|ops|2025-03-20|↑|5000000|=IF(B10<F10,"✓","⚠")||||
+Daily Read Operations|12000000|ops|2025-03-20|↑|20000000|=IF(B11<F11,"✓","⚠")||||
+Peak Connections|580|connections|2025-03-20|↑|1000|=IF(B12<F12,"✓","⚠")||||
+Avg CPU Usage|65|%|2025-03-20|↑|80|=IF(B13<F13,"✓","⚠")||||
+Avg Memory Usage|72|%|2025-03-20|↑|85|=IF(B14<F14,"✓","⚠")||||
+Avg Disk IOPS|2500|IOPS|2025-03-20|↑|5000|=IF(B15<F15,"✓","⚠")||||
+Network Throughput|125|MB/s|2025-03-20|→|200|=IF(B16<F16,"✓","⚠")||||
+||||||||||
+GROWTH RATE ANALYSIS||||||||||
+Metric|30 Days Ago|Today|Growth|Monthly Growth %|Annual Growth %||||
+Documents|68000000|75000000|=C21-B21|=(C21-B21)/B21*100|=E21*12||||
+Data Size (GB)|410|450|=C22-B22|=(C22-B22)/B22*100|=E22*12||||
+Write Ops/Day|2200000|2500000|=C23-B23|=(C23-B23)/B23*100|=E23*12||||
+Read Ops/Day|10500000|12000000|=C24-B24|=(C24-B24)/B24*100|=E24*12||||
+Active Users|420000|500000|=C25-B25|=(C25-B25)/B25*100|=E25*12||||
+||||||||||
+Avg Monthly Growth||=AVERAGE(E21:E25)|=AVERAGE(E21:E25)||||
+Avg Annual Growth||=AVERAGE(F21:F25)|=AVERAGE(F21:F25)||||
+Growth Trend||=IF(B27>15,"High Growth",IF(B27>8,"Moderate Growth","Steady State"))||||
+||||||||||
+FUTURE CAPACITY PROJECTIONS||||||||||
+Timeframe|Documents (M)|Data Size (GB)|Write Ops/Day (M)|Read Ops/Day (M)|Storage Needed (GB)|Est. Cluster Tier|||
+Current (Mar 2025)|75|450|2.5|12|=C33*1.3|M30|||
++3 Months (Jun 2025)|=B33*(1+$E$21/100)^3|=C33*(1+$E$22/100)^3|=D33*(1+$E$23/100)^3|=E33*(1+$E$24/100)^3|=C34*1.3|=IF(F34<=520,"M30",IF(F34<=1040,"M40","M50"))|||
++6 Months (Sep 2025)|=B34*(1+$E$21/100)^3|=C34*(1+$E$22/100)^3|=D34*(1+$E$23/100)^3|=E34*(1+$E$24/100)^3|=C35*1.3|=IF(F35<=520,"M30",IF(F35<=1040,"M40","M50"))|||
++9 Months (Dec 2025)|=B35*(1+$E$21/100)^3|=C35*(1+$E$22/100)^3|=D35*(1+$E$23/100)^3|=E35*(1+$E$24/100)^3|=C36*1.3|=IF(F36<=520,"M30",IF(F36<=1040,"M40","M50"))|||
++12 Months (Mar 2026)|=B36*(1+$E$21/100)^4|=C36*(1+$E$22/100)^4|=D36*(1+$E$23/100)^4|=E36*(1+$E$24/100)^4|=C37*1.3|=IF(F37<=520,"M30",IF(F37<=1040,"M40","M50"))|||
++18 Months (Sep 2026)|=B37*(1+$E$21/100)^6|=C37*(1+$E$22/100)^6|=D37*(1+$E$23/100)^6|=E37*(1+$E$24/100)^6|=C38*1.3|=IF(F38<=520,"M30",IF(F38<=1040,"M40",IF(F38<=2080,"M50","M60")))|||
++24 Months (Mar 2027)|=B38*(1+$E$21/100)^6|=C38*(1+$E$22/100)^6|=D38*(1+$E$23/100)^6|=E38*(1+$E$24/100)^6|=C39*1.3|=IF(F39<=520,"M30",IF(F39<=1040,"M40",IF(F39<=2080,"M50","M60")))|||
+||||||||||
+Recommended Upgrade Date||=IF(G34<>G33,"Jun 2025",IF(G35<>G34,"Sep 2025",IF(G36<>G35,"Dec 2025","After Dec 2025")))||||
+Months Until Upgrade||=IF(B41="Jun 2025",3,IF(B41="Sep 2025",6,IF(B41="Dec 2025",9,12)))||||
+||||||||||
+RESOURCE UTILIZATION FORECAST||||||||||
+Timeframe|CPU %|Memory %|Disk IOPS|Network MB/s|Status|Action Required|||
+Current|65|72|2500|125|=IF(B46<80,"✓ Good","⚠ High")|None|||
++3 Months|=B46*(1+$E$27/100)^3|=C46*(1+$E$27/100)^3|=D46*(1+$E$27/100)^3|=E46*(1+$E$27/100)^3|=IF(B47<80,"✓ Good","⚠ High")|=IF(B47>75,"Monitor closely","None")|||
++6 Months|=B47*(1+$E$27/100)^3|=C47*(1+$E$27/100)^3|=D47*(1+$E$27/100)^3|=E47*(1+$E$27/100)^3|=IF(B48<80,"✓ Good","⚠ High")|=IF(B48>75,"Plan upgrade","None")|||
++9 Months|=B48*(1+$E$27/100)^3|=C48*(1+$E$27/100)^3|=D48*(1+$E$27/100)^3|=E48*(1+$E$27/100)^3|=IF(B49<80,"✓ Good","⚠ High")|=IF(B49>75,"Schedule upgrade","None")|||
++12 Months|=B49*(1+$E$27/100)^4|=C49*(1+$E$27/100)^4|=D49*(1+$E$27/100)^4|=E49*(1+$E$27/100)^4|=IF(B50<80,"✓ Good","⚠ High")|=IF(B50>75,"Upgrade required","None")|||
+||||||||||
+Critical Threshold Date (80% CPU)||=IF(B47>80,"Within 3 months",IF(B48>80,"3-6 months",IF(B49>80,"6-9 months",IF(B50>80,"9-12 months","Beyond 12 months"))))||||
+||||||||||
+CONNECTION POOL CALCULATOR||||||||||
+Parameter|Current|Recommended|Formula|Notes||||
+Active Users|500000|500000||Peak concurrent users||||
+Concurrent Users (10%)|=B56*0.10|=C56*0.10|=Active Users * 0.10|Typical concurrency rate||||
+Connections per User|1.5|1.5||Avg connections per user||||
+Total Connections Needed|=B57*B58|=C57*C58|=Concurrent * Connections per User|Minimum required||||
+Safety Margin|20%|20%||Buffer for spikes||||
+Recommended Pool Size|=B59*(1+B60)|=C59*(1+C60)|=Total * (1 + Safety Margin)|Final pool size||||
+Max Connections (MongoDB)|=B61*2|=C61*2|=Pool Size * 2|Hard limit||||
+Current Pool Size|600|=C61||||||
+Pool Utilization|=B59/B63*100|=C59/C63*100|=Needed / Current * 100|||||
+Pool Status||=IF(B64<80,"✓ Good",IF(B64<95,"⚠ Monitor","✗ Increase"))|=IF(C64<80,"✓ Good",IF(C64<95,"⚠ Monitor","✗ Increase"))||||
+||||||||||
+SHARD COUNT ESTIMATOR||||||||||
+Parameter|Value|Threshold|Status|Notes||||
+Total Data Size (GB)|=C39|1000|=IF(B69>=C69,"Shard","OK")|24-month projection||||
+Documents (Millions)|=B39|100|=IF(B70>=C70,"Consider Sharding","OK")|High document count||||
+Write Ops/sec|=D39/86400*1000000|10000|=IF(B71>=C71,"Shard","OK")|Write throughput||||
+Read Ops/sec|=E39/86400*1000000|50000|=IF(B72>=C72,"Consider Sharding","OK")|Read throughput||||
+||||||||||
+Sharding Recommended?||=IF(COUNTIF(D69:D72,"Shard")>0,"Yes - High Priority",IF(COUNTIF(D69:D72,"Consider Sharding")>0,"Maybe - Monitor","No - Not Needed"))||||
+||||||||||
+Estimated Shard Count||=IF(B74="Yes - High Priority",ROUNDUP(B69/500,0),IF(B74="Maybe - Monitor",2,1))|Based on data size||||
+Shard Key Recommendation||=IF(B75>1,"userId or customerId (high cardinality)","Not applicable")||||
+||||||||||
+COLLECTION-LEVEL PROJECTIONS||||||||||
+Collection|Current Docs (M)|Current Size (GB)|Growth %/Month|12-Month Docs (M)|12-Month Size (GB)|Action Required|||
+users|0.5|2.5|8|=B80*(1+D80/100)^12|=C80*(1+D80/100)^12|=IF(F80>50,"Consider archiving","Monitor")|||
+products|0.1|1.5|3|=B81*(1+D81/100)^12|=C81*(1+D81/100)^12|=IF(F81>50,"Consider archiving","Monitor")|||
+orders|2.0|16.0|12|=B82*(1+D82/100)^12|=C82*(1+D82/100)^12|=IF(F82>50,"Consider archiving","Monitor")|||
+reviews|5.0|10.0|15|=B83*(1+D83/100)^12|=C83*(1+D83/100)^12|=IF(F83>50,"Consider archiving","Monitor")|||
+inventory|0.1|0.3|5|=B84*(1+D84/100)^12|=C84*(1+D84/100)^12|=IF(F84>50,"Consider archiving","Monitor")|||
+sessions|10.0|5.0|20|=B85*(1+D85/100)^12|=C85*(1+D85/100)^12|=IF(F85>50,"Implement TTL","Monitor")|||
+analytics|50.0|250.0|25|=B86*(1+D86/100)^12|=C86*(1+D86/100)^12|=IF(F86>50,"Shard + Archive","Critical")|||
+notifications|8.0|12.0|18|=B87*(1+D87/100)^12|=C87*(1+D87/100)^12|=IF(F87>50,"Implement TTL","Monitor")|||
+cart|1.0|4.0|10|=B88*(1+D88/100)^12|=C88*(1+D88/100)^12|=IF(F88>50,"Consider archiving","Monitor")|||
+wishlists|0.8|2.4|7|=B89*(1+D89/100)^12|=C89*(1+D89/100)^12|=IF(F89>50,"Consider archiving","Monitor")|||
+||||||||||
+Total|=SUM(B80:B89)|=SUM(C80:C89)||=SUM(E80:E89)|=SUM(F80:F89)||||
+Collections Needing Action||=COUNTIF(G80:G89,"Critical")+COUNTIF(G80:G89,"Shard*")+COUNTIF(G80:G89,"Implement TTL")||||
+||||||||||
+SCALING THRESHOLDS & TRIGGERS||||||||||
+Threshold|Metric|Current|Warning Level|Critical Level|Status|Days to Warning|||
+CPU Utilization|%|65|75|85|=IF(C95>=E95,"Critical",IF(C95>=D95,"Warning","OK"))|=IF(E27>0,(D95-C95)/((C95*(1+E27/100)^(1/30))-C95),999)|||
+Memory Utilization|%|72|80|90|=IF(C96>=E96,"Critical",IF(C96>=D96,"Warning","OK"))|=IF(E27>0,(D96-C96)/((C96*(1+E27/100)^(1/30))-C96),999)|||
+Disk IOPS|IOPS|2500|4000|4800|=IF(C97>=E97,"Critical",IF(C97>=D97,"Warning","OK"))|=IF(E27>0,(D97-C97)/((C97*(1+E27/100)^(1/30))-C97),999)|||
+Storage Used|%|75|85|95|=IF(C98>=E98,"Critical",IF(C98>=D98,"Warning","OK"))|=IF(E22>0,(D98-C98)/((C98*(1+E22/100)^(1/30))-C98),999)|||
+Connections|Count|580|800|950|=IF(C99>=E99,"Critical",IF(C99>=D99,"Warning","OK"))|=IF(E27>0,(D99-C99)/((C99*(1+E27/100)^(1/30))-C99),999)|||
+Replication Lag|Seconds|0.5|5|10|=IF(C100>=E100,"Critical",IF(C100>=D100,"Warning","OK"))|N/A|||
+||||||||||
+Thresholds Exceeded||=COUNTIF(F95:F100,"Critical")+COUNTIF(F95:F100,"Warning")||||
+Next Critical Threshold||=IF(B102>0,CONCAT("Within ",ROUND(MIN(G95:G100),0)," days"),"All metrics healthy")||||
+||||||||||
+ARCHIVAL STRATEGY||||||||||
+Collection|Current Size (GB)|Hot Data (GB)|Warm Data (GB)|Cold Data (GB)|Archive Potential|Archival Method|||
+orders|16.0|8.0|5.0|3.0|=D107+E107|Move to separate archive collection|||
+reviews|10.0|6.0|3.0|1.0|=D108+E108|Archive reviews >2 years old|||
+analytics|250.0|50.0|100.0|100.0|=D109+E109|Move to Atlas Data Lake|||
+notifications|12.0|2.0|5.0|5.0|=D110+E110|Delete after 90 days|||
+sessions|5.0|5.0|0.0|0.0|=D111+E111|TTL index (24 hours)|||
+||||||||||
+Total Archivable||=SUM(F107:F111)|=SUM(F107:F111)||||
+Current Storage||=SUM(B107:B111)|=SUM(B107:B111)||||
+Post-Archive Storage||=B114-B113|=B114-B113)||||
+Storage Reduction||=(B113/B114)*100|=(B113/B114)*100||||
+||||||||||
+OPLOG SIZING||||||||||
+Parameter|Value|Unit|Calculation||||
+Write Ops/Day|=D33|million|From current metrics||||
+Avg Op Size|1.5|KB|Estimated||||
+Daily Oplog Size|=B120*B121*1000|MB|=Ops * Size||||
+Desired Retention|48|hours|2 days recommended||||
+Required Oplog Size|=B122*B123/24|MB|=Daily Size * Hours / 24||||
+Recommended Oplog Size|=B124*1.5|MB|With 50% safety margin||||
+Current Oplog Size|10000|MB|||||
+Oplog Status||=IF(B126>=B125,"✓ Adequate","⚠ Increase")|=IF(B126>=B125,"✓ Adequate","⚠ Increase")||||
+||||||||||
+BACKUP STORAGE FORECAST||||||||||
+Timeframe|Data Size (GB)|Daily Backup (GB)|30-Day Retention (GB)|Total Backup Size (GB)|Monthly Cost ($)|Cumulative Cost ($)|||
+Current|=C33|=B131*0.3|=C131*30|=B131+D131|=E131*0.20|=F131|||
++3 Months|=C34|=B132*0.3|=C132*30|=B132+D132|=E132*0.20|=F131+F132|||
++6 Months|=C35|=B133*0.3|=C133*30|=B133+D133|=E133*0.20|=F132+F133|||
++12 Months|=C37|=B134*0.3|=C134*30|=B134+D134|=E134*0.20|=F133+F134|||
++24 Months|=C39|=B135*0.3|=C135*30|=B135+D135|=E135*0.20|=F134+F135|||
+||||||||||
+PERFORMANCE DEGRADATION FORECAST||||||||||
+Metric|Current|Threshold|Est. Time to Threshold|Impact|Mitigation||||
+Avg Query Latency (ms)|12|25|=IF(E27>0,LN(C139/B139)/LN(1+E27/100),"N/A")|Slow user experience|Optimize queries, add indexes||||
+Index Hit Rate (%)|94|85|=IF(E27>0,LN(C140/B140)/LN(1-E27/200),"N/A")|More disk reads|Review and optimize indexes||||
+Write Latency (ms)|8|20|=IF(E27>0,LN(C141/B141)/LN(1+E27/100),"N/A")|Slow writes|Scale up or shard||||
+Cache Hit Rate (%)|88|75|=IF(E27>0,LN(C142/B142)/LN(1-E27/200),"N/A")|More DB queries|Increase cache size||||
+||||||||||
+CAPACITY PLANNING RECOMMENDATIONS||||||||||
+Priority|Recommendation|Timeline|Estimated Cost|Benefit||||
+1|Implement TTL index on sessions collection|Immediate|$0|Reduce storage by 5GB||||
+2|Archive analytics data older than 6 months|Within 1 month|=$250/month|Reduce storage by 100GB||||
+3|Upgrade to M40 cluster tier|Jun 2025|=$432/month|Handle projected growth||||
+4|Implement sharding for analytics collection|Sep 2025|=$1,200/month|Distribute load, improve performance||||
+5|Set up automated archival process|Within 2 months|=$500 setup + $100/month|Ongoing storage optimization||||
+6|Increase connection pool to 800|Apr 2025|$0|Prevent connection exhaustion||||
+7|Optimize top 10 slow queries|Ongoing|$0 (developer time)|Improve response times||||
+||||||||||
+RISK ASSESSMENT||||||||||
+Risk|Likelihood|Impact|Severity Score|Mitigation Status|Notes||||
+Storage capacity exceeded|Medium|High|=IF(B157="High",3,IF(B157="Medium",2,1))*IF(C157="High",3,IF(C157="Medium",2,1))|In Progress|Archive plan being developed||||
+Connection pool exhaustion|Low|High|=IF(B158="High",3,IF(B158="Medium",2,1))*IF(C158="High",3,IF(C158="Medium",2,1))|Planned|Increase scheduled||||
+Performance degradation|Medium|Medium|=IF(B159="High",3,IF(B159="Medium",2,1))*IF(C159="High",3,IF(C159="Medium",2,1))|Ongoing|Query optimization in progress||||
+Sharding becomes necessary|High|Medium|=IF(B160="High",3,IF(B160="Medium",2,1))*IF(C160="High",3,IF(C160="Medium",2,1))|Planning|Evaluating shard key options||||
+Budget overrun|Low|Medium|=IF(B161="High",3,IF(B161="Medium",2,1))*IF(C161="High",3,IF(C161="Medium",2,1))|Monitoring|Costs tracking as expected||||
+||||||||||
+Total Risk Score||=SUM(D157:D161)|=SUM(D157:D161)||||
+Risk Level||=IF(B163<10,"Low",IF(B163<20,"Moderate","High"))||||

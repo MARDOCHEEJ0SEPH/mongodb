@@ -1,0 +1,146 @@
+MongoDB Developer Playbook - Schema Design & Pattern Selector||||||||
+||||||||
+USE CASE ANALYZER||||||||
+Question|Your Answer|Weight|Score|Notes||||
+Data read:write ratio|80:20 (Read Heavy)|3|=IF(B5="80:20 (Read Heavy)",3,IF(B5="50:50 (Balanced)",2,1))|Options: 80:20 (Read Heavy), 50:50 (Balanced), 20:80 (Write Heavy)||||
+Query complexity|Complex aggregations|2|=IF(B6="Complex aggregations",3,IF(B6="Moderate joins",2,1))|Options: Simple lookups, Moderate joins, Complex aggregations||||
+Data relationships|One-to-Many|2|=IF(B7="One-to-Many",2,IF(B7="Many-to-Many",3,1))|Options: One-to-One, One-to-Many, Many-to-Many||||
+Document size|10-100KB|2|=IF(B8="10-100KB",2,IF(B8=">100KB",1,3))|Options: <10KB, 10-100KB, >100KB||||
+Update frequency|Daily|2|=IF(B9="Daily",2,IF(B9="Hourly",3,1))|Options: Rarely, Daily, Hourly, Real-time||||
+Data consistency needs|Eventual|3|=IF(B10="Eventual",1,IF(B10="Strong",3,2))|Options: Eventual, Session, Strong||||
+Scale requirements|Millions of documents|3|=IF(B11="Millions of documents",2,IF(B11="Billions of documents",3,1))|Options: Thousands, Millions of documents, Billions of documents||||
+Total Score||=SUM(C5:C11)|=SUM(D5:D11))|||||
+||||||||
+SCHEMA PATTERN RECOMMENDATION MATRIX||||||||
+Pattern Name|Use Case Score|Read Heavy|Write Heavy|Complex Queries|Large Docs|Best For|Complexity|Recommendation
+Embedded Documents|=IF(B7="One-to-Many",3,1)|High|Medium|Low|Medium|One-to-Many relationships|Low|=IF(B18>=15,"✓ Recommended","Consider")
+Extended Reference|=IF(B11="Millions of documents",3,1)|High|Low|Medium|Low|Frequently accessed subset|Medium|=IF(B19>=15,"✓ Recommended","Consider")
+Subset Pattern|=IF(B8=">100KB",3,1)|High|Medium|Low|High|Large arrays, show subset|Medium|=IF(B20>=15,"✓ Recommended","Consider")
+Computed Pattern|=IF(B6="Complex aggregations",3,1)|High|Medium|High|Low|Pre-computed aggregations|Medium|=IF(B21>=15,"✓ Recommended","Consider")
+Bucket Pattern|=IF(B11="Billions of documents",3,1)|Medium|High|Medium|Medium|Time-series, IoT data|Medium|=IF(B22>=15,"✓ Recommended","Consider")
+Schema Versioning|=IF(B9="Hourly",2,1)|Medium|High|Low|Low|Evolving schemas|Medium|=IF(B23>=12,"✓ Recommended","Consider")
+Tree Pattern|=IF(B6="Complex aggregations",2,1)|Medium|Low|High|Medium|Hierarchical data|High|=IF(B24>=12,"✓ Recommended","Consider")
+Polymorphic Pattern|=IF(B7="Many-to-Many",3,1)|Medium|Medium|Medium|Medium|Similar but different entities|Medium|=IF(B25>=12,"✓ Recommended","Consider")
+Attribute Pattern|=IF(B5="80:20 (Read Heavy)",3,1)|High|Low|High|Low|Products with varying attributes|Low|=IF(B26>=15,"✓ Recommended","Consider")
+Outlier Pattern|=IF(B8=">100KB",2,1)|Medium|Medium|Low|High|Handle extreme values separately|High|=IF(B27>=12,"✓ Recommended","Consider")
+Approximation Pattern|=IF(B10="Eventual",3,1)|High|High|Low|Low|Analytics, non-critical counts|Low|=IF(B28>=15,"✓ Recommended","Consider")
+Document Versioning|=IF(B9="Daily",2,1)|Medium|Medium|Medium|Medium|Audit trails, history tracking|Medium|=IF(B29>=12,"✓ Recommended","Consider")
+||||||||
+TOP RECOMMENDED PATTERNS||||||||
+Rank|Pattern|Score|Reason|Implementation Priority||||
+1|=INDEX($A$18:$A$29,MATCH(MAX($I$18:$I$29),$I$18:$I$29,0))|=MAX(I18:I29)|Best fit for your requirements|High||||
+2|=INDEX($A$18:$A$29,MATCH(LARGE($I$18:$I$29,2),$I$18:$I$29,0))|=LARGE(I18:I29,2)|Second best option|Medium||||
+3|=INDEX($A$18:$A$29,MATCH(LARGE($I$18:$I$29,3),$I$18:$I$29,0))|=LARGE(I18:I29,3)|Alternative approach|Low||||
+||||||||
+COLLECTION PLANNER||||||||
+Collection Name|Document Count (Est)|Avg Doc Size (KB)|Total Size (GB)|Growth Rate (%/month)|Indexes Needed|Sharding Required|Notes||
+users|500000|5|=B41*C41/1024/1024|8|5|No|User profiles and authentication||
+products|100000|15|=B42*C42/1024/1024|3|8|No|Product catalog with variants||
+orders|2000000|8|=B43*C43/1024/1024|12|10|Yes|Order history and transactions||
+inventory|100000|3|=B44*C44/1024/1024|5|4|No|Stock levels and warehouses||
+reviews|5000000|2|=B45*C45/1024/1024|15|6|Yes|Product reviews and ratings||
+sessions|10000000|1|=B46*C46/1024/1024|20|3|Yes|User session data (TTL)||
+analytics|50000000|0.5|=B47*C47/1024/1024|25|4|Yes|Event tracking and metrics||
+notifications|8000000|1.5|=B48*C48/1024/1024|18|5|Yes|User notifications queue||
+cart|1000000|4|=B49*C49/1024/1024|10|4|No|Active shopping carts||
+wishlists|800000|3|=B50*C50/1024/1024|7|3|No|User wishlists and favorites||
+||||||||
+Total Collections|10|||||||
+Total Data Size (GB)||=SUM(D41:D50)||||||
+Total Indexes||=SUM(F41:F50)||||||
+Collections Requiring Sharding||=COUNTIF(G41:G50,"Yes")||||||
+||||||||
+DOCUMENT SIZE CALCULATOR||||||||
+Field Category|Field Count|Avg Size per Field (bytes)|Total Size (bytes)|% of Document||||
+Object IDs|5|12|=B59*C59|=D59/SUM($D$59:$D$66)*100||||
+Strings (short <50 chars)|15|30|=B60*C60|=D60/SUM($D$59:$D$66)*100||||
+Strings (long >50 chars)|8|200|=B61*C61|=D61/SUM($D$59:$D$66)*100||||
+Numbers (integers)|20|8|=B62*C62|=D62/SUM($D$59:$D$66)*100||||
+Numbers (decimals)|10|8|=B63*C63|=D63/SUM($D$59:$D$66)*100||||
+Dates|6|8|=B64*C64|=D64/SUM($D$59:$D$66)*100||||
+Booleans|8|1|=B65*C65|=D65/SUM($D$59:$D$66)*100||||
+Arrays (estimated)|5|500|=B66*C66|=D66/SUM($D$59:$D$66)*100||||
+||||||||
+Total Document Size (bytes)||=SUM(D59:D66)||||||
+Total Document Size (KB)||=D68/1024||||||
+16MB Limit Utilization||=D68/16777216*100||||||
+Status||=IF(D70<50,"✓ Good",IF(D70<80,"⚠ Monitor","✗ Too Large"))||||||
+||||||||
+RELATIONSHIP COMPLEXITY ANALYZER||||||||
+Relationship Type|Count|Depth Level|Cardinality|Pattern Used|Performance Impact|Optimization Needed||
+User -> Orders|1|1|One-to-Many|Embedded Reference|Low|No||
+Order -> LineItems|1|2|One-to-Many|Embedded|Low|No||
+Product -> Reviews|1|1|One-to-Many|Reference|Medium|=IF(D77>1000,"Yes","No")||
+User -> Addresses|1|1|One-to-Few|Embedded|Low|No||
+Product -> Categories|1|1|Many-to-Many|Reference Array|Medium|=IF(D79>100,"Yes","No")||
+Order -> User|1|1|Many-to-One|Reference|Low|No||
+Product -> Inventory|1|1|One-to-One|Extended Reference|Low|No||
+Review -> User|1|1|Many-to-One|Reference|Low|No||
+||||||||
+Total Relationships|=SUM(B75:B82)|||||||
+Max Depth|=MAX(C75:C82)|||||||
+High Impact Count|=COUNTIF(F75:F82,"Medium")+COUNTIF(F75:F82,"High")|||||||
+Complexity Score|=B85*10+B86*20+B87*15|||||||
+Overall Rating||=IF(B88<100,"✓ Simple",IF(B88<200,"⚠ Moderate","✗ Complex"))||||||
+||||||||
+PATTERN FIT ANALYSIS||||||||
+Selected Pattern|Embedded Documents|||||||
+||||||||
+Criteria|Weight|Score (1-5)|Weighted Score|Target|Status|||
+Read Performance|5|4|=C96*B96|>=15|=IF(D96>=E96,"✓","✗")|||
+Write Performance|3|5|=C97*B97|>=12|=IF(D97>=E97,"✓","✗")|||
+Query Flexibility|4|3|=C98*B98|>=12|=IF(D98>=E98,"✓","✗")|||
+Scalability|5|4|=C99*B99|>=15|=IF(D99>=E99,"✓","✗")|||
+Maintenance Ease|3|5|=C100*B100|>=12|=IF(D100>=E100,"✓","✗")|||
+Data Consistency|4|5|=C101*B101|>=16|=IF(D101>=E101,"✓","✗")|||
+Development Speed|3|5|=C102*B102|>=12|=IF(D102>=E102,"✓","✗")|||
+||||||||
+Total Score||=SUM(D96:D102)|=SUM(D96:D102)|80|||
+Percentage||=D104/E104*100|=D104/E104*100||||
+Pattern Fit Rating||=IF(D105>=90,"Excellent",IF(D105>=75,"Good",IF(D105>=60,"Fair","Poor")))|=IF(D105>=90,"Excellent",IF(D105>=75,"Good",IF(D105>=60,"Fair","Poor")))||||
+||||||||
+SCHEMA EVOLUTION TRACKING||||||||
+Version|Date|Changes Made|Backward Compatible|Collections Affected|Migration Required|Status||
+1.0|2025-02-01|Initial schema design|N/A|All|No|✓ Deployed||
+1.1|2025-02-15|Added indexes for performance|Yes|users, products, orders|No|✓ Deployed||
+1.2|2025-03-01|New field: user.preferences|Yes|users|No|✓ Deployed||
+1.3|2025-03-15|Refactored order.items structure|No|orders|Yes|In Progress||
+1.4|2025-04-01|Added reviews collection|Yes|reviews (new)|No|Planned||
+1.5|2025-04-15|Implement bucket pattern for analytics|Yes|analytics|No|Planned||
+||||||||
+Total Versions|=COUNTA(A112:A117)|||||||
+Breaking Changes|=COUNTIF(D112:D117,"No")|||||||
+Active Version|1.3|||||||
+Pending Migrations|=COUNTIF(F112:F117,"Yes")|||||||
+||||||||
+INDEX STRATEGY OVERVIEW||||||||
+Collection|Index Name|Fields|Type|Size (MB)|Cardinality|Hit Rate %|Optimization
+users|idx_email|email|Single|5|High|98|=IF(G127>=95,"✓ Good","Optimize")
+users|idx_username|username|Single|4|High|95|=IF(G128>=95,"✓ Good","Optimize")
+products|idx_category_price|category, price|Compound|12|Medium|87|=IF(G129>=95,"✓ Good","Optimize")
+products|idx_name_text|name|Text|25|High|92|=IF(G130>=95,"✓ Good","Optimize")
+orders|idx_user_date|userId, orderDate|Compound|45|High|96|=IF(G131>=95,"✓ Good","Optimize")
+orders|idx_status|status|Single|8|Low|78|=IF(G132>=95,"✓ Good","Optimize")
+reviews|idx_product_rating|productId, rating|Compound|85|High|94|=IF(G133>=95,"✓ Good","Optimize")
+inventory|idx_sku|sku|Single|6|High|99|=IF(G134>=95,"✓ Good","Optimize")
+||||||||
+Total Index Size||=SUM(E127:E134)||||||
+Avg Hit Rate||=AVERAGE(G127:G134)||||||
+Indexes Needing Optimization||=COUNTIF(H127:H134,"Optimize")||||||
+||||||||
+DENORMALIZATION DECISION MATRIX||||||||
+Field to Denormalize|Source Collection|Target Collection|Update Frequency|Read Frequency|Denormalize?|Reason||
+product.name|products|orders|Rare|Very High|=IF(E144/D144>10,"Yes","No")|=IF(F144="Yes","High read/write ratio","Maintain reference")||
+user.email|users|reviews|Occasional|High|=IF(E145/D145>10,"Yes","No")|=IF(F145="Yes","High read/write ratio","Maintain reference")||
+category.name|categories|products|Rare|Very High|=IF(E146/D146>10,"Yes","No")|=IF(F146="Yes","High read/write ratio","Maintain reference")||
+product.image|products|cart|Occasional|Very High|=IF(E147/D147>10,"Yes","No")|=IF(F147="Yes","High read/write ratio","Maintain reference")||
+user.fullName|users|orders|Occasional|High|=IF(E148/D148>10,"Yes","No")|=IF(F148="Yes","High read/write ratio","Maintain reference")||
+||||||||
+SCHEMA VALIDATION RULES||||||||
+Collection|Field|Rule Type|Validation|Required|Error Message||
+users|email|pattern|^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$|Yes|Invalid email format||
+users|age|range|>= 18 AND <= 120|No|Age must be between 18 and 120||
+products|price|range|> 0|Yes|Price must be greater than 0||
+products|stock|range|>= 0|Yes|Stock cannot be negative||
+orders|status|enum|pending, processing, shipped, delivered, cancelled|Yes|Invalid order status||
+reviews|rating|range|>= 1 AND <= 5|Yes|Rating must be between 1 and 5||

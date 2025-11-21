@@ -1,0 +1,160 @@
+MongoDB Developer Playbook - Best Practices Reference Guide||||||
+||||||
+Category|Practice|Why It Matters|Example|Reference Chapter|Priority
+Schema Design|Use embedded documents for 1:Few relationships|Reduces JOIN operations and improves read performance|Embed user addresses array in user document|Chapter 3: Schema Patterns|High
+Schema Design|Apply the Extended Reference pattern|Keeps frequently accessed data together while maintaining references|Store product name and image in order, reference full product|Chapter 3: Schema Patterns|High
+Schema Design|Implement the Subset pattern for large arrays|Prevents documents from exceeding 16MB limit|Show last 10 reviews in product, link to all reviews|Chapter 3: Schema Patterns|Medium
+Schema Design|Use the Computed pattern for aggregations|Avoids expensive runtime calculations|Store totalAmount in order instead of computing from line items|Chapter 3: Schema Patterns|High
+Schema Design|Apply the Bucket pattern for time-series data|Reduces document count and improves query performance|Group hourly metrics into daily documents|Chapter 3: Schema Patterns|Medium
+Schema Design|Implement schema versioning|Enables gradual migrations and backward compatibility|Add schemaVersion field to documents|Chapter 3: Schema Patterns|Medium
+Schema Design|Keep documents under 16MB|MongoDB's document size limit; smaller is better for performance|Monitor document size; use GridFS for large files|Chapter 2: Data Modeling|High
+Schema Design|Denormalize read-heavy data|Reduces lookups for frequently accessed data|Copy user email to orders for quick access|Chapter 3: Schema Patterns|High
+Schema Design|Use polymorphic schema for similar entities|Allows storing different but related entities in one collection|Store different product types (physical, digital) in products collection|Chapter 3: Schema Patterns|Medium
+Schema Design|Implement the Attribute pattern|Handles entities with many similar fields efficiently|Store product attributes as key-value array|Chapter 3: Schema Patterns|Medium
+Schema Design|Use the Outlier pattern|Prevents occasional extreme values from dictating schema|Store products with 1000+ images separately|Chapter 3: Schema Patterns|Low
+Schema Design|Apply the Approximation pattern|Use when exact counts aren't critical|Store approximate page views, update periodically|Chapter 3: Schema Patterns|Low
+Schema Design|Implement document versioning|Maintains history and audit trails|Keep old versions in subdocument or separate collection|Chapter 3: Schema Patterns|Medium
+Schema Design|Use schema validation|Enforces data quality at database level|Define JSON Schema validators for required fields|Chapter 2: Data Modeling|High
+Schema Design|Avoid unbounded arrays|Prevents document growth issues|Limit comment arrays; move to separate collection if needed|Chapter 2: Data Modeling|High
+||||||
+Queries|Use projection to limit returned fields|Reduces network transfer and improves performance|db.users.find({}, {name: 1, email: 1})|Chapter 4: Queries|High
+Queries|Prefer covered queries|Returns data from index without touching documents|Create index on all projected fields|Chapter 5: Indexing|High
+Queries|Use $limit with $sort|Prevents sorting entire collection in memory|db.products.find().sort({price: 1}).limit(10)|Chapter 4: Queries|High
+Queries|Avoid $where and JavaScript execution|Much slower than native query operators|Use $expr instead of $where when possible|Chapter 4: Queries|High
+Queries|Use $lookup sparingly|Can be expensive; consider denormalization instead|Only for admin/reporting queries, not user-facing|Chapter 4: Queries|Medium
+Queries|Implement query timeout|Prevents runaway queries from consuming resources|Set maxTimeMS option on queries|Chapter 4: Queries|High
+Queries|Use aggregation pipeline for complex queries|More efficient than client-side processing|Use $group, $project, $match in pipeline|Chapter 4: Queries|High
+Queries|Place $match early in aggregation pipeline|Reduces documents processed by subsequent stages|Always put $match as first or second stage|Chapter 4: Queries|High
+Queries|Use $in for multiple exact matches|More efficient than multiple OR conditions|db.products.find({category: {$in: ["A", "B", "C"]}})|Chapter 4: Queries|Medium
+Queries|Implement pagination with range queries|More efficient than skip() for large offsets|Use _id or timestamp range instead of skip|Chapter 4: Queries|High
+Queries|Use explain() to analyze queries|Identifies performance bottlenecks|db.collection.find().explain("executionStats")|Chapter 4: Queries|High
+Queries|Avoid negation operators when possible|Often requires collection scan|Use positive conditions; create supporting index|Chapter 4: Queries|Medium
+Queries|Use $exists sparingly|Can't use index efficiently|Better to use schema validation to ensure fields exist|Chapter 4: Queries|Low
+Queries|Batch insert operations|Much faster than individual inserts|Use insertMany() instead of multiple insert()|Chapter 4: Queries|High
+Queries|Use bulk operations for updates|Reduces round trips to server|Use bulkWrite() for multiple operations|Chapter 4: Queries|High
+||||||
+Indexing|Create indexes to support your queries|Dramatically improves query performance|Index fields used in find(), sort(), and aggregation|Chapter 5: Indexing|High
+Indexing|Follow the ESR rule for compound indexes|Equality, Sort, Range - optimal field order|{status: 1, orderDate: -1, total: 1}|Chapter 5: Indexing|High
+Indexing|Monitor index usage|Remove unused indexes to improve write performance|Use $indexStats aggregation stage|Chapter 5: Indexing|High
+Indexing|Create unique indexes for unique fields|Enforces data integrity at database level|db.users.createIndex({email: 1}, {unique: true})|Chapter 5: Indexing|High
+Indexing|Use partial indexes for subset queries|Reduces index size and improves performance|Index only active users: {partialFilterExpression: {active: true}}|Chapter 5: Indexing|Medium
+Indexing|Implement TTL indexes for expiring data|Automatic cleanup of old documents|{createdAt: 1}, {expireAfterSeconds: 86400}|Chapter 5: Indexing|Medium
+Indexing|Use covered queries|Query satisfied entirely by index|Include all query and projection fields in index|Chapter 5: Indexing|High
+Indexing|Create text indexes for search|Enables full-text search capabilities|db.products.createIndex({name: "text", description: "text"})|Chapter 5: Indexing|Medium
+Indexing|Use sparse indexes for optional fields|Smaller index size for fields not in all documents|{phone: 1}, {sparse: true}|Chapter 5: Indexing|Medium
+Indexing|Index cardinality matters|High cardinality fields (email) better than low (status)|Combine low cardinality with high cardinality fields|Chapter 5: Indexing|High
+Indexing|Avoid over-indexing|Each index has write overhead and memory cost|Aim for 5-10 indexes per collection maximum|Chapter 5: Indexing|High
+Indexing|Use case-insensitive indexes|Enables case-insensitive queries|{collation: {locale: "en", strength: 2}}|Chapter 5: Indexing|Low
+Indexing|Create indexes in background (legacy)|Minimizes impact on production (pre-4.2)|{background: true} - not needed in 4.2+|Chapter 5: Indexing|Low
+Indexing|Rebuild fragmented indexes|Improves performance over time|Run compact command during maintenance window|Chapter 5: Indexing|Low
+Indexing|Use wildcard indexes for flexible schemas|Indexes all fields matching a pattern|{"$**": 1} for dynamic attributes|Chapter 5: Indexing|Low
+||||||
+Security|Enable authentication|Prevents unauthorized access|Use SCRAM-SHA-256 authentication|Chapter 8: Security|High
+Security|Implement role-based access control|Principle of least privilege|Create custom roles for each application component|Chapter 8: Security|High
+Security|Enable encryption at rest|Protects data on disk|Configure in MongoDB Atlas or Enterprise|Chapter 8: Security|High
+Security|Use TLS/SSL for connections|Encrypts data in transit|Require encrypted connections|Chapter 8: Security|High
+Security|Implement field-level encryption|Protects sensitive data|Use client-side field level encryption for PII|Chapter 8: Security|Medium
+Security|Rotate credentials regularly|Reduces risk of compromised credentials|Rotate passwords and API keys quarterly|Chapter 8: Security|High
+Security|Use IP whitelisting|Restricts access to known sources|Configure network access rules|Chapter 8: Security|High
+Security|Enable audit logging|Tracks database access and changes|Enable on MongoDB Atlas or Enterprise|Chapter 8: Security|Medium
+Security|Secure connection strings|Prevents credential exposure|Use environment variables or secrets manager|Chapter 8: Security|High
+Security|Implement application-level validation|Defense in depth|Don't rely solely on schema validation|Chapter 8: Security|High
+Security|Use MongoDB Atlas security checklist|Comprehensive security configuration|Follow Atlas security best practices|Chapter 8: Security|High
+Security|Regularly update MongoDB|Patches security vulnerabilities|Apply updates during maintenance windows|Chapter 8: Security|High
+Security|Implement database encryption keys rotation|Reduces risk of key compromise|Rotate encryption keys annually|Chapter 8: Security|Medium
+Security|Disable server-side JavaScript|Reduces attack surface if not needed|Set security.javascriptEnabled to false|Chapter 8: Security|Medium
+Security|Monitor for security threats|Early detection of attacks|Set up alerts for failed auth attempts|Chapter 8: Security|High
+||||||
+Performance|Use connection pooling|Reuses connections for better performance|Configure min/max pool size appropriately|Chapter 6: Performance|High
+Performance|Implement caching|Reduces database load|Use Redis or application cache for frequent queries|Chapter 6: Performance|High
+Performance|Monitor slow queries|Identifies optimization opportunities|Enable slow query log; set threshold to 100ms|Chapter 6: Performance|High
+Performance|Use read preferences|Distributes read load|Use secondary reads for analytics, primary for critical|Chapter 6: Performance|Medium
+Performance|Implement write concerns|Balance durability and performance|Use w: "majority" for critical data|Chapter 6: Performance|High
+Performance|Use read concerns|Ensures data consistency|Use "majority" for critical reads|Chapter 6: Performance|Medium
+Performance|Shard large collections|Distributes data across multiple servers|Shard on high-cardinality field|Chapter 7: Scaling|High
+Performance|Choose appropriate shard key|Critical for performance and scalability|High cardinality, even distribution, query isolation|Chapter 7: Scaling|High
+Performance|Monitor resource utilization|Prevents capacity issues|Track CPU, memory, disk, network usage|Chapter 6: Performance|High
+Performance|Optimize aggregation pipelines|Use indexes and limit documents early|Place $match and $limit early in pipeline|Chapter 6: Performance|High
+Performance|Use $sample for random documents|More efficient than skip with random|db.products.aggregate([{$sample: {size: 10}}])|Chapter 6: Performance|Low
+Performance|Implement batch processing|Process multiple items efficiently|Use cursor.batchSize() for large result sets|Chapter 6: Performance|Medium
+Performance|Use projection in aggregation|Reduces memory usage in pipeline|Use $project to include only needed fields|Chapter 6: Performance|Medium
+Performance|Monitor working set size|Ensure data fits in RAM|Working set should be < available RAM|Chapter 6: Performance|High
+Performance|Use allowDiskUse for large sorts|Enables sorting datasets larger than RAM|Use with caution; better to avoid if possible|Chapter 6: Performance|Low
+||||||
+Operations|Implement automated backups|Protects against data loss|Daily backups with point-in-time recovery|Chapter 9: Operations|High
+Operations|Test disaster recovery regularly|Ensures backups are viable|Quarterly DR drills|Chapter 9: Operations|High
+Operations|Monitor database health|Early detection of issues|CPU, memory, connections, replication lag|Chapter 9: Operations|High
+Operations|Set up alerting|Immediate notification of problems|Alert on high CPU, disk full, replication lag|Chapter 9: Operations|High
+Operations|Implement log rotation|Manages disk space|Configure log rotation and retention|Chapter 9: Operations|Medium
+Operations|Use connection limits|Prevents resource exhaustion|Set maxPoolSize based on capacity|Chapter 9: Operations|High
+Operations|Plan for capacity|Avoid resource constraints|Monitor growth trends; plan 6-12 months ahead|Chapter 9: Operations|High
+Operations|Implement graceful shutdown|Prevents data corruption|Drain connections before stopping|Chapter 9: Operations|Medium
+Operations|Monitor replication lag|Ensures data consistency|Alert if lag exceeds acceptable threshold|Chapter 9: Operations|High
+Operations|Use rolling upgrades|Minimizes downtime|Upgrade secondaries first, then primary|Chapter 9: Operations|High
+Operations|Document operational procedures|Ensures consistency and knowledge transfer|Maintain runbooks for common tasks|Chapter 9: Operations|Medium
+Operations|Implement health checks|Enables load balancer management|Provide /health endpoint|Chapter 9: Operations|High
+Operations|Use tags for read preferences|Directs reads to specific nodes|Route analytics to tagged nodes|Chapter 9: Operations|Medium
+Operations|Monitor collection statistics|Tracks collection growth|Run collStats regularly|Chapter 9: Operations|Low
+Operations|Implement rate limiting|Protects against abuse|Limit requests per user/IP|Chapter 9: Operations|High
+||||||
+Development|Use database drivers properly|Ensures correct behavior|Use official MongoDB drivers|Chapter 4: Queries|High
+Development|Implement proper error handling|Graceful degradation|Catch and handle connection, timeout, duplicate key errors|Chapter 4: Queries|High
+Development|Use transactions for multi-doc updates|Ensures data consistency|Wrap related updates in transaction|Chapter 4: Queries|High
+Development|Avoid long-running transactions|Prevents blocking and performance issues|Keep transactions short and focused|Chapter 4: Queries|High
+Development|Implement retry logic|Handles transient failures|Exponential backoff for retryable errors|Chapter 4: Queries|High
+Development|Use cursor timeout|Prevents orphaned cursors|Set noCursorTimeout carefully|Chapter 4: Queries|Medium
+Development|Close cursors properly|Frees server resources|Use try-finally or with statement|Chapter 4: Queries|Medium
+Development|Validate input data|Prevents injection attacks|Sanitize user input before queries|Chapter 8: Security|High
+Development|Use parameterized queries|Prevents injection attacks|Never concatenate user input into queries|Chapter 8: Security|High
+Development|Implement circuit breakers|Prevents cascade failures|Stop retrying if database is down|Chapter 6: Performance|Medium
+Development|Use appropriate data types|Optimizes storage and performance|Use Date for dates, NumberInt for integers|Chapter 2: Data Modeling|High
+Development|Document your schema|Aids maintenance and onboarding|Maintain data dictionary|Chapter 2: Data Modeling|Medium
+Development|Version your schema|Enables controlled evolution|Add schemaVersion to documents|Chapter 2: Data Modeling|Medium
+Development|Use ObjectId properly|Leverages built-in timestamp|Extract creation time from _id|Chapter 2: Data Modeling|Low
+Development|Implement idempotent operations|Safe to retry|Use upsert or check-before-insert|Chapter 4: Queries|High
+||||||
+FILTERING INSTRUCTIONS||||||
+||||||
+TO FILTER BY CATEGORY: Sort column A alphabetically||||||
+TO FILTER BY PRIORITY: Sort column F to show "High" first||||||
+TO SEARCH: Use Ctrl+F (Cmd+F on Mac) to find specific practices||||||
+||||||
+STATISTICS||||||
+Metric|Count|Formula||||
+Total Best Practices|=COUNTA(B3:B112)|=COUNTA(B3:B112)||||
+Schema Design Practices|=COUNTIF(A3:A112,"Schema Design")|=COUNTIF(A3:A112,"Schema Design")||||
+Query Practices|=COUNTIF(A3:A112,"Queries")|=COUNTIF(A3:A112,"Queries")||||
+Indexing Practices|=COUNTIF(A3:A112,"Indexing")|=COUNTIF(A3:A112,"Indexing")||||
+Security Practices|=COUNTIF(A3:A112,"Security")|=COUNTIF(A3:A112,"Security")||||
+Performance Practices|=COUNTIF(A3:A112,"Performance")|=COUNTIF(A3:A112,"Performance")||||
+Operations Practices|=COUNTIF(A3:A112,"Operations")|=COUNTIF(A3:A112,"Operations")||||
+Development Practices|=COUNTIF(A3:A112,"Development")|=COUNTIF(A3:A112,"Development")||||
+High Priority Practices|=COUNTIF(F3:F112,"High")|=COUNTIF(F3:F112,"High")||||
+Medium Priority Practices|=COUNTIF(F3:F112,"Medium")|=COUNTIF(F3:F112,"Medium")||||
+Low Priority Practices|=COUNTIF(F3:F112,"Low")|=COUNTIF(F3:F112,"Low")||||
+||||||
+PRIORITY DISTRIBUTION||||||
+Category|High|Medium|Low|Total||
+Schema Design|=COUNTIFS(A3:A112,"Schema Design",F3:F112,"High")|=COUNTIFS(A3:A112,"Schema Design",F3:F112,"Medium")|=COUNTIFS(A3:A112,"Schema Design",F3:F112,"Low")|=B129+C129+D129||
+Queries|=COUNTIFS(A3:A112,"Queries",F3:F112,"High")|=COUNTIFS(A3:A112,"Queries",F3:F112,"Medium")|=COUNTIFS(A3:A112,"Queries",F3:F112,"Low")|=B130+C130+D130||
+Indexing|=COUNTIFS(A3:A112,"Indexing",F3:F112,"High")|=COUNTIFS(A3:A112,"Indexing",F3:F112,"Medium")|=COUNTIFS(A3:A112,"Indexing",F3:F112,"Low")|=B131+C131+D131||
+Security|=COUNTIFS(A3:A112,"Security",F3:F112,"High")|=COUNTIFS(A3:A112,"Security",F3:F112,"Medium")|=COUNTIFS(A3:A112,"Security",F3:F112,"Low")|=B132+C132+D132||
+Performance|=COUNTIFS(A3:A112,"Performance",F3:F112,"High")|=COUNTIFS(A3:A112,"Performance",F3:F112,"Medium")|=COUNTIFS(A3:A112,"Performance",F3:F112,"Low")|=B133+C133+D133||
+Operations|=COUNTIFS(A3:A112,"Operations",F3:F112,"High")|=COUNTIFS(A3:A112,"Operations",F3:F112,"Medium")|=COUNTIFS(A3:A112,"Operations",F3:F112,"Low")|=B134+C134+D134||
+Development|=COUNTIFS(A3:A112,"Development",F3:F112,"High")|=COUNTIFS(A3:A112,"Development",F3:F112,"Medium")|=COUNTIFS(A3:A112,"Development",F3:F112,"Low")|=B135+C135+D135||
+||||||
+IMPLEMENTATION TRACKER||||||
+Practice|Implemented?|Implementation Date|Notes|||
+Use embedded documents for 1:Few relationships||||
+Apply the Extended Reference pattern||||
+Use projection to limit returned fields||||
+Create indexes to support your queries||||
+Follow the ESR rule for compound indexes||||
+Enable authentication||||
+Implement role-based access control||||
+Use connection pooling||||
+Implement automated backups||||
+Implement proper error handling||||
+||||||
+Practices Implemented|=COUNTIF(B140:B149,"✓")|=COUNTIF(B140:B149,"✓")||||
+Implementation Progress|=B151/10*100|=B151/10*100||||
