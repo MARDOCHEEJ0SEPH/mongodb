@@ -1,0 +1,8 @@
+{
+  "name": "chapter11-examples",
+  "version": "1.0.0",
+  "description": "Chapter 11: Sharding and Horizontal Scaling",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

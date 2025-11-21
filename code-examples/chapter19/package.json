@@ -1,0 +1,8 @@
+{
+  "name": "chapter19-examples",
+  "version": "1.0.0",
+  "description": "Chapter 19: Connection Management and Pooling",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

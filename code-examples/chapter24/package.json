@@ -1,0 +1,8 @@
+{
+  "name": "chapter24-examples",
+  "version": "1.0.0",
+  "description": "Chapter 24: Multi-Tenancy and SaaS Patterns",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

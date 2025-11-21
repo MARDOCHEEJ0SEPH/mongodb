@@ -1,0 +1,165 @@
+# Chapter 22 - Production Deployment Patterns
+# Docker Compose for MongoDB deployment
+
+version: '3.8'
+
+services:
+  # =========================
+  # MONGODB PRIMARY
+  # =========================
+  mongodb-primary:
+    image: mongo:7.0
+    container_name: mongodb-primary
+    hostname: mongodb-primary
+    command: mongod --replSet rs0 --bind_ip_all
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=securepassword
+      - MONGO_INITDB_DATABASE=production
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-primary-data:/data/db
+      - mongodb-primary-config:/data/configdb
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    networks:
+      - mongodb-network
+    restart: unless-stopped
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  # =========================
+  # MONGODB SECONDARY 1
+  # =========================
+  mongodb-secondary-1:
+    image: mongo:7.0
+    container_name: mongodb-secondary-1
+    hostname: mongodb-secondary-1
+    command: mongod --replSet rs0 --bind_ip_all
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=securepassword
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongodb-secondary-1-data:/data/db
+      - mongodb-secondary-1-config:/data/configdb
+    networks:
+      - mongodb-network
+    restart: unless-stopped
+    depends_on:
+      - mongodb-primary
+
+  # =========================
+  # MONGODB SECONDARY 2
+  # =========================
+  mongodb-secondary-2:
+    image: mongo:7.0
+    container_name: mongodb-secondary-2
+    hostname: mongodb-secondary-2
+    command: mongod --replSet rs0 --bind_ip_all
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=securepassword
+    ports:
+      - "27019:27017"
+    volumes:
+      - mongodb-secondary-2-data:/data/db
+      - mongodb-secondary-2-config:/data/configdb
+    networks:
+      - mongodb-network
+    restart: unless-stopped
+    depends_on:
+      - mongodb-primary
+
+  # =========================
+  # MONGO EXPRESS (Admin UI)
+  # =========================
+  mongo-express:
+    image: mongo-express:latest
+    container_name: mongo-express
+    environment:
+      - ME_CONFIG_MONGODB_ADMINUSERNAME=admin
+      - ME_CONFIG_MONGODB_ADMINPASSWORD=securepassword
+      - ME_CONFIG_MONGODB_URL=mongodb://admin:securepassword@mongodb-primary:27017/
+      - ME_CONFIG_BASICAUTH_USERNAME=admin
+      - ME_CONFIG_BASICAUTH_PASSWORD=adminpass
+    ports:
+      - "8081:8081"
+    networks:
+      - mongodb-network
+    restart: unless-stopped
+    depends_on:
+      - mongodb-primary
+
+  # =========================
+  # APPLICATION
+  # =========================
+  app:
+    build: .
+    container_name: mongodb-app
+    environment:
+      - MONGODB_URI=mongodb://admin:securepassword@mongodb-primary:27017,mongodb-secondary-1:27017,mongodb-secondary-2:27017/production?replicaSet=rs0&authSource=admin
+      - NODE_ENV=production
+    ports:
+      - "3000:3000"
+    networks:
+      - mongodb-network
+    restart: unless-stopped
+    depends_on:
+      mongodb-primary:
+        condition: service_healthy
+
+networks:
+  mongodb-network:
+    driver: bridge
+
+volumes:
+  mongodb-primary-data:
+    driver: local
+  mongodb-primary-config:
+    driver: local
+  mongodb-secondary-1-data:
+    driver: local
+  mongodb-secondary-1-config:
+    driver: local
+  mongodb-secondary-2-data:
+    driver: local
+  mongodb-secondary-2-config:
+    driver: local
+
+# =========================
+# USAGE INSTRUCTIONS
+# =========================
+#
+# 1. Start the stack:
+#    docker-compose up -d
+#
+# 2. Initialize replica set:
+#    docker exec -it mongodb-primary mongosh -u admin -p securepassword --authenticationDatabase admin
+#    rs.initiate({
+#      _id: "rs0",
+#      members: [
+#        { _id: 0, host: "mongodb-primary:27017" },
+#        { _id: 1, host: "mongodb-secondary-1:27017" },
+#        { _id: 2, host: "mongodb-secondary-2:27017" }
+#      ]
+#    })
+#
+# 3. Access Mongo Express:
+#    http://localhost:8081
+#    Username: admin
+#    Password: adminpass
+#
+# 4. Connect from application:
+#    mongodb://admin:securepassword@localhost:27017,localhost:27018,localhost:27019/production?replicaSet=rs0
+#
+# 5. Stop the stack:
+#    docker-compose down
+#
+# 6. Remove volumes (WARNING: deletes all data):
+#    docker-compose down -v

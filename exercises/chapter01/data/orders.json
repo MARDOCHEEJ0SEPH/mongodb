@@ -1,0 +1,427 @@
+[
+  {
+    "orderId": "ORD-2024-00001",
+    "userId": "john.smith@example.com",
+    "orderDate": {"$date": "2024-01-05T10:30:00Z"},
+    "status": "delivered",
+    "items": [
+      {
+        "productName": "Wireless Mouse",
+        "quantity": 1,
+        "price": 29.99
+      },
+      {
+        "productName": "USB-C Hub",
+        "quantity": 1,
+        "price": 45.99
+      }
+    ],
+    "subtotal": 75.98,
+    "tax": 6.84,
+    "shipping": 0,
+    "total": 82.82,
+    "shippingAddress": {
+      "street": "123 Main St",
+      "city": "San Francisco",
+      "state": "CA",
+      "zip": "94102"
+    },
+    "paymentMethod": "credit_card"
+  },
+  {
+    "orderId": "ORD-2024-00002",
+    "userId": "emily.j@example.com",
+    "orderDate": {"$date": "2024-01-06T14:15:00Z"},
+    "status": "delivered",
+    "items": [
+      {
+        "productName": "Laptop Stand",
+        "quantity": 1,
+        "price": 35.50
+      },
+      {
+        "productName": "LED Desk Lamp",
+        "quantity": 1,
+        "price": 39.99
+      }
+    ],
+    "subtotal": 75.49,
+    "tax": 6.79,
+    "shipping": 5.99,
+    "total": 88.27,
+    "shippingAddress": {
+      "street": "456 Oak Ave",
+      "city": "Austin",
+      "state": "TX",
+      "zip": "78701"
+    },
+    "paymentMethod": "paypal"
+  },
+  {
+    "orderId": "ORD-2024-00003",
+    "userId": "m.brown@example.com",
+    "orderDate": {"$date": "2024-01-07T09:45:00Z"},
+    "status": "shipped",
+    "items": [
+      {
+        "productName": "Noise-Cancelling Headphones",
+        "quantity": 1,
+        "price": 199.99
+      }
+    ],
+    "subtotal": 199.99,
+    "tax": 18.00,
+    "shipping": 0,
+    "total": 217.99,
+    "shippingAddress": {
+      "street": "789 Pine Rd",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98101"
+    },
+    "paymentMethod": "credit_card"
+  },
+  {
+    "orderId": "ORD-2024-00004",
+    "userId": "sarah.davis@example.com",
+    "orderDate": {"$date": "2024-01-07T16:20:00Z"},
+    "status": "delivered",
+    "items": [
+      {
+        "productName": "Wireless Earbuds",
+        "quantity": 1,
+        "price": 89.99
+      },
+      {
+        "productName": "Phone Stand",
+        "quantity": 1,
+        "price": 15.99
+      }
+    ],
+    "subtotal": 105.98,
+    "tax": 9.54,
+    "shipping": 0,
+    "total": 115.52,
+    "shippingAddress": {
+      "street": "321 Elm St",
+      "city": "Portland",
+      "state": "OR",
+      "zip": "97201"
+    },
+    "paymentMethod": "credit_card"
+  },
+  {
+    "orderId": "ORD-2024-00005",
+    "userId": "d.wilson@example.com",
+    "orderDate": {"$date": "2024-01-08T11:30:00Z"},
+    "status": "processing",
+    "items": [
+      {
+        "productName": "Mechanical Keyboard",
+        "quantity": 1,
+        "price": 89.99
+      },
+      {
+        "productName": "Wireless Mouse",
+        "quantity": 1,
+        "price": 29.99
+      },
+      {
+        "productName": "Cable Management Box",
+        "quantity": 2,
+        "price": 18.99
+      }
+    ],
+    "subtotal": 157.96,
+    "tax": 14.22,
+    "shipping": 0,
+    "total": 172.18,
+    "shippingAddress": {
+      "street": "654 Maple Dr",
+      "city": "Denver",
+      "state": "CO",
+      "zip": "80201"
+    },
+    "paymentMethod": "credit_card"
+  },
+  {
+    "orderId": "ORD-2024-00006",
+    "userId": "jennifer.m@example.com",
+    "orderDate": {"$date": "2024-01-08T13:45:00Z"},
+    "status": "delivered",
+    "items": [
+      {
+        "productName": "Smart Watch",
+        "quantity": 1,
+        "price": 249.99
+      }
+    ],
+    "subtotal": 249.99,
+    "tax": 22.50,
+    "shipping": 0,
+    "total": 272.49,
+    "shippingAddress": {
+      "street": "987 Cedar Ln",
+      "city": "Boston",
+      "state": "MA",
+      "zip": "02101"
+    },
+    "paymentMethod": "credit_card"
+  },
+  {
+    "orderId": "ORD-2024-00007",
+    "userId": "lisa.a@example.com",
+    "orderDate": {"$date": "2024-01-09T08:00:00Z"},
+    "status": "shipped",
+    "items": [
+      {
+        "productName": "Webcam HD 1080p",
+        "quantity": 1,
+        "price": 59.99
+      },
+      {
+        "productName": "USB Microphone",
+        "quantity": 1,
+        "price": 79.99
+      },
+      {
+        "productName": "LED Desk Lamp",
+        "quantity": 1,
+        "price": 39.99
+      }
+    ],
+    "subtotal": 179.97,
+    "tax": 16.20,
+    "shipping": 0,
+    "total": 196.17,
+    "shippingAddress": {
+      "street": "258 Willow St",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip": "90001"
+    },
+    "paymentMethod": "paypal"
+  },
+  {
+    "orderId": "ORD-2024-00008",
+    "userId": "james.thomas@example.com",
+    "orderDate": {"$date": "2024-01-09T15:30:00Z"},
+    "status": "delivered",
+    "items": [
+      {
+        "productName": "External SSD 1TB",
+        "quantity": 1,
+        "price": 129.99
+      },
+      {
+        "productName": "USB-C Hub",
+        "quantity": 1,
+        "price": 45.99
+      }
+    ],
+    "subtotal": 175.98,
+    "tax": 15.84,
+    "shipping": 0,
+    "total": 191.82,
+    "shippingAddress": {
+      "street": "369 Spruce Rd",
+      "city": "New York",
+      "state": "NY",
+      "zip": "10001"
+    },
+    "paymentMethod": "credit_card"
+  },
+  {
+    "orderId": "ORD-2024-00009",
+    "userId": "patricia.j@example.com",
+    "orderDate": {"$date": "2024-01-10T10:15:00Z"},
+    "status": "delivered",
+    "items": [
+      {
+        "productName": "Ergonomic Office Chair",
+        "quantity": 1,
+        "price": 299.99
+      }
+    ],
+    "subtotal": 299.99,
+    "tax": 27.00,
+    "shipping": 0,
+    "total": 326.99,
+    "shippingAddress": {
+      "street": "741 Aspen Ct",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85001"
+    },
+    "paymentMethod": "credit_card"
+  },
+  {
+    "orderId": "ORD-2024-00010",
+    "userId": "chris.white@example.com",
+    "orderDate": {"$date": "2024-01-10T14:00:00Z"},
+    "status": "shipped",
+    "items": [
+      {
+        "productName": "Monitor 27 inch 4K",
+        "quantity": 1,
+        "price": 449.99
+      },
+      {
+        "productName": "Laptop Stand",
+        "quantity": 1,
+        "price": 35.50
+      }
+    ],
+    "subtotal": 485.49,
+    "tax": 43.69,
+    "shipping": 0,
+    "total": 529.18,
+    "shippingAddress": {
+      "street": "852 Poplar St",
+      "city": "Miami",
+      "state": "FL",
+      "zip": "33101"
+    },
+    "paymentMethod": "credit_card"
+  },
+  {
+    "orderId": "ORD-2024-00011",
+    "userId": "amanda.h@example.com",
+    "orderDate": {"$date": "2024-01-11T09:20:00Z"},
+    "status": "processing",
+    "items": [
+      {
+        "productName": "Bluetooth Speaker",
+        "quantity": 1,
+        "price": 69.99
+      },
+      {
+        "productName": "Wireless Charger",
+        "quantity": 2,
+        "price": 24.99
+      }
+    ],
+    "subtotal": 119.97,
+    "tax": 10.80,
+    "shipping": 0,
+    "total": 130.77,
+    "shippingAddress": {
+      "street": "963 Walnut Ave",
+      "city": "Atlanta",
+      "state": "GA",
+      "zip": "30301"
+    },
+    "paymentMethod": "paypal"
+  },
+  {
+    "orderId": "ORD-2024-00012",
+    "userId": "michelle.t@example.com",
+    "orderDate": {"$date": "2024-01-11T12:45:00Z"},
+    "status": "processing",
+    "items": [
+      {
+        "productName": "Graphics Tablet",
+        "quantity": 1,
+        "price": 99.99
+      },
+      {
+        "productName": "Desk Organizer",
+        "quantity": 1,
+        "price": 27.99
+      }
+    ],
+    "subtotal": 127.98,
+    "tax": 11.52,
+    "shipping": 5.99,
+    "total": 145.49,
+    "shippingAddress": {
+      "street": "357 Hickory Dr",
+      "city": "Nashville",
+      "state": "TN",
+      "zip": "37201"
+    },
+    "paymentMethod": "credit_card"
+  },
+  {
+    "orderId": "ORD-2024-00013",
+    "userId": "kevin.g@example.com",
+    "orderDate": {"$date": "2024-01-11T15:00:00Z"},
+    "status": "pending",
+    "items": [
+      {
+        "productName": "Laptop Backpack",
+        "quantity": 1,
+        "price": 49.99
+      },
+      {
+        "productName": "Wireless Mouse",
+        "quantity": 1,
+        "price": 29.99
+      }
+    ],
+    "subtotal": 79.98,
+    "tax": 7.20,
+    "shipping": 0,
+    "total": 87.18,
+    "shippingAddress": {
+      "street": "468 Sycamore St",
+      "city": "Boulder",
+      "state": "CO",
+      "zip": "80301"
+    },
+    "paymentMethod": "credit_card"
+  },
+  {
+    "orderId": "ORD-2024-00014",
+    "userId": "nancy.r@example.com",
+    "orderDate": {"$date": "2024-01-11T16:30:00Z"},
+    "status": "pending",
+    "items": [
+      {
+        "productName": "LED Desk Lamp",
+        "quantity": 2,
+        "price": 39.99
+      },
+      {
+        "productName": "Desk Organizer",
+        "quantity": 1,
+        "price": 27.99
+      }
+    ],
+    "subtotal": 107.97,
+    "tax": 9.72,
+    "shipping": 0,
+    "total": 117.69,
+    "shippingAddress": {
+      "street": "579 Magnolia Rd",
+      "city": "Charleston",
+      "state": "SC",
+      "zip": "29401"
+    },
+    "paymentMethod": "credit_card"
+  },
+  {
+    "orderId": "ORD-2024-00015",
+    "userId": "matt.clark@example.com",
+    "orderDate": {"$date": "2024-01-11T17:45:00Z"},
+    "status": "pending",
+    "items": [
+      {
+        "productName": "Graphics Tablet",
+        "quantity": 1,
+        "price": 99.99
+      }
+    ],
+    "subtotal": 99.99,
+    "tax": 9.00,
+    "shipping": 5.99,
+    "total": 114.98,
+    "shippingAddress": {
+      "street": "680 Dogwood Ave",
+      "city": "Portland",
+      "state": "ME",
+      "zip": "04101"
+    },
+    "paymentMethod": "paypal"
+  }
+]

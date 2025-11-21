@@ -1,0 +1,8 @@
+{
+  "name": "chapter03-crud-operations",
+  "version": "1.0.0",
+  "description": "Chapter 3: CRUD Operations Mastery",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "chapter02-document-model",
+  "version": "1.0.0",
+  "description": "Chapter 2: Document Model and Data Types",
+  "scripts": {
+    "example1": "node 01-bson-data-types.js",
+    "example2": "node 02-document-structure.js",
+    "example3": "node 03-embedding-vs-referencing.js",
+    "example4": "node 04-schema-patterns.js",
+    "example5": "node 05-ecommerce-model.js",
+    "example6": "node 06-objectid-details.js",
+    "example7": "node 07-decimal128-precision.js"
+  },
+  "dependencies": {
+    "mongodb": "^6.3.0",
+    "bson": "^6.2.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

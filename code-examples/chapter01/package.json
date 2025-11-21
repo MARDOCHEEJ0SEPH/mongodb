@@ -1,0 +1,31 @@
+{
+  "name": "chapter01-mongodb-intro",
+  "version": "1.0.0",
+  "description": "Code examples for Chapter 1: Introduction to MongoDB and NoSQL",
+  "main": "01-connect-mongodb.js",
+  "scripts": {
+    "test": "node 01-connect-mongodb.js && node 03-first-operations.js",
+    "example1": "node 01-connect-mongodb.js",
+    "example3": "node 03-first-operations.js",
+    "example4": "node 04-database-collections.js",
+    "example6": "node 06-connection-string-examples.js",
+    "example7": "node 07-error-handling.js",
+    "example8": "node 08-atlas-connection.js",
+    "example10": "node 10-nosql-vs-relational.js"
+  },
+  "keywords": [
+    "mongodb",
+    "nosql",
+    "database",
+    "tutorial"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "chapter17-examples",
+  "version": "1.0.0",
+  "description": "Chapter 17: High-Performance Write Operations",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

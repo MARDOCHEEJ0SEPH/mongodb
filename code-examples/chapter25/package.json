@@ -1,0 +1,8 @@
+{
+  "name": "chapter25-examples",
+  "version": "1.0.0",
+  "description": "Chapter 25: Production Operations and Best Practices",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

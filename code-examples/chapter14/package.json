@@ -1,0 +1,8 @@
+{
+  "name": "chapter14-examples",
+  "version": "1.0.0",
+  "description": "Chapter 14: Advanced Schema Design Patterns",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "chapter07-data-modeling-patterns",
+  "version": "1.0.0",
+  "description": "Chapter 7: Data Modeling Patterns",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

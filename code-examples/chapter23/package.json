@@ -1,0 +1,8 @@
+{
+  "name": "chapter23-examples",
+  "version": "1.0.0",
+  "description": "Chapter 23: Scaling MongoDB Applications",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

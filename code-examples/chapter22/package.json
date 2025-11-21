@@ -1,0 +1,8 @@
+{
+  "name": "chapter22-examples",
+  "version": "1.0.0",
+  "description": "Chapter 22: Production Deployment Patterns",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

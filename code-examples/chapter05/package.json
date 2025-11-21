@@ -1,0 +1,8 @@
+{
+  "name": "chapter05-indexing",
+  "version": "1.0.0",
+  "description": "Chapter 5: Indexing Fundamentals",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

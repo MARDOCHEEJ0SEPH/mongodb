@@ -1,0 +1,8 @@
+{
+  "name": "chapter20-examples",
+  "version": "1.0.0",
+  "description": "Chapter 20: Performance Monitoring and Tuning",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

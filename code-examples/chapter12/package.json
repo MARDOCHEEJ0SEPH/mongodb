@@ -1,0 +1,8 @@
+{
+  "name": "chapter12-examples",
+  "version": "1.0.0",
+  "description": "Chapter 12: Advanced Aggregation and Analytics",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  }
+}

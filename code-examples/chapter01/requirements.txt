@@ -1,0 +1,3 @@
+# Python dependencies for Chapter 1 examples
+pymongo>=4.6.0
+dnspython>=2.4.0  # Required for MongoDB Atlas SRV connection strings

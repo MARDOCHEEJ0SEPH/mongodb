@@ -1,0 +1,302 @@
+[
+  {
+    "name": "John Smith",
+    "email": "john.smith@example.com",
+    "age": 32,
+    "status": "active",
+    "interests": ["technology", "reading", "hiking"],
+    "address": {
+      "street": "123 Main St",
+      "city": "San Francisco",
+      "state": "CA",
+      "zip": "94102"
+    },
+    "createdAt": {"$date": "2023-01-15T08:00:00Z"},
+    "lastLogin": {"$date": "2024-01-10T14:30:00Z"}
+  },
+  {
+    "name": "Emily Johnson",
+    "email": "emily.j@example.com",
+    "age": 28,
+    "status": "active",
+    "interests": ["photography", "travel", "cooking"],
+    "address": {
+      "street": "456 Oak Ave",
+      "city": "Austin",
+      "state": "TX",
+      "zip": "78701"
+    },
+    "createdAt": {"$date": "2023-02-20T10:15:00Z"},
+    "lastLogin": {"$date": "2024-01-11T09:20:00Z"}
+  },
+  {
+    "name": "Michael Brown",
+    "email": "m.brown@example.com",
+    "age": 45,
+    "status": "active",
+    "interests": ["sports", "music", "gardening"],
+    "address": {
+      "street": "789 Pine Rd",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98101"
+    },
+    "createdAt": {"$date": "2023-03-10T12:00:00Z"},
+    "lastLogin": {"$date": "2024-01-09T16:45:00Z"}
+  },
+  {
+    "name": "Sarah Davis",
+    "email": "sarah.davis@example.com",
+    "age": 34,
+    "status": "active",
+    "interests": ["yoga", "meditation", "art"],
+    "address": {
+      "street": "321 Elm St",
+      "city": "Portland",
+      "state": "OR",
+      "zip": "97201"
+    },
+    "createdAt": {"$date": "2023-04-05T14:30:00Z"},
+    "lastLogin": {"$date": "2024-01-11T11:00:00Z"}
+  },
+  {
+    "name": "David Wilson",
+    "email": "d.wilson@example.com",
+    "age": 29,
+    "status": "active",
+    "interests": ["gaming", "programming", "music"],
+    "address": {
+      "street": "654 Maple Dr",
+      "city": "Denver",
+      "state": "CO",
+      "zip": "80201"
+    },
+    "createdAt": {"$date": "2023-05-12T09:00:00Z"},
+    "lastLogin": {"$date": "2024-01-10T20:15:00Z"}
+  },
+  {
+    "name": "Jennifer Martinez",
+    "email": "jennifer.m@example.com",
+    "age": 37,
+    "status": "active",
+    "interests": ["fitness", "nutrition", "cycling"],
+    "address": {
+      "street": "987 Cedar Ln",
+      "city": "Boston",
+      "state": "MA",
+      "zip": "02101"
+    },
+    "createdAt": {"$date": "2023-06-18T11:45:00Z"},
+    "lastLogin": {"$date": "2024-01-08T07:30:00Z"}
+  },
+  {
+    "name": "Robert Taylor",
+    "email": "robert.t@example.com",
+    "age": 41,
+    "status": "inactive",
+    "interests": ["fishing", "woodworking", "history"],
+    "address": {
+      "street": "147 Birch Ave",
+      "city": "Chicago",
+      "state": "IL",
+      "zip": "60601"
+    },
+    "createdAt": {"$date": "2023-07-22T13:20:00Z"},
+    "lastLogin": {"$date": "2023-12-01T10:00:00Z"}
+  },
+  {
+    "name": "Lisa Anderson",
+    "email": "lisa.a@example.com",
+    "age": 26,
+    "status": "active",
+    "interests": ["fashion", "blogging", "photography"],
+    "address": {
+      "street": "258 Willow St",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip": "90001"
+    },
+    "createdAt": {"$date": "2023-08-30T15:00:00Z"},
+    "lastLogin": {"$date": "2024-01-11T18:20:00Z"}
+  },
+  {
+    "name": "James Thomas",
+    "email": "james.thomas@example.com",
+    "age": 39,
+    "status": "active",
+    "interests": ["chess", "astronomy", "reading"],
+    "address": {
+      "street": "369 Spruce Rd",
+      "city": "New York",
+      "state": "NY",
+      "zip": "10001"
+    },
+    "createdAt": {"$date": "2023-09-14T08:30:00Z"},
+    "lastLogin": {"$date": "2024-01-10T12:45:00Z"}
+  },
+  {
+    "name": "Patricia Jackson",
+    "email": "patricia.j@example.com",
+    "age": 43,
+    "status": "active",
+    "interests": ["knitting", "baking", "volunteering"],
+    "address": {
+      "street": "741 Aspen Ct",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85001"
+    },
+    "createdAt": {"$date": "2023-10-20T10:00:00Z"},
+    "lastLogin": {"$date": "2024-01-09T14:30:00Z"}
+  },
+  {
+    "name": "Christopher White",
+    "email": "chris.white@example.com",
+    "age": 31,
+    "status": "active",
+    "interests": ["basketball", "movies", "technology"],
+    "address": {
+      "street": "852 Poplar St",
+      "city": "Miami",
+      "state": "FL",
+      "zip": "33101"
+    },
+    "createdAt": {"$date": "2023-11-05T16:15:00Z"},
+    "lastLogin": {"$date": "2024-01-11T08:00:00Z"}
+  },
+  {
+    "name": "Amanda Harris",
+    "email": "amanda.h@example.com",
+    "age": 27,
+    "status": "active",
+    "interests": ["dancing", "singing", "travel"],
+    "address": {
+      "street": "963 Walnut Ave",
+      "city": "Atlanta",
+      "state": "GA",
+      "zip": "30301"
+    },
+    "createdAt": {"$date": "2023-11-18T12:30:00Z"},
+    "lastLogin": {"$date": "2024-01-10T19:45:00Z"}
+  },
+  {
+    "name": "Daniel Martin",
+    "email": "daniel.m@example.com",
+    "age": 36,
+    "status": "inactive",
+    "interests": ["golf", "sailing", "wine tasting"],
+    "address": {
+      "street": "159 Cherry Ln",
+      "city": "San Diego",
+      "state": "CA",
+      "zip": "92101"
+    },
+    "createdAt": {"$date": "2023-12-02T09:45:00Z"},
+    "lastLogin": {"$date": "2023-12-20T15:00:00Z"}
+  },
+  {
+    "name": "Michelle Thompson",
+    "email": "michelle.t@example.com",
+    "age": 30,
+    "status": "active",
+    "interests": ["painting", "pottery", "yoga"],
+    "address": {
+      "street": "357 Hickory Dr",
+      "city": "Nashville",
+      "state": "TN",
+      "zip": "37201"
+    },
+    "createdAt": {"$date": "2023-12-15T14:00:00Z"},
+    "lastLogin": {"$date": "2024-01-11T10:30:00Z"}
+  },
+  {
+    "name": "Kevin Garcia",
+    "email": "kevin.g@example.com",
+    "age": 33,
+    "status": "active",
+    "interests": ["rock climbing", "camping", "photography"],
+    "address": {
+      "street": "468 Sycamore St",
+      "city": "Boulder",
+      "state": "CO",
+      "zip": "80301"
+    },
+    "createdAt": {"$date": "2024-01-03T11:20:00Z"},
+    "lastLogin": {"$date": "2024-01-11T15:10:00Z"}
+  },
+  {
+    "name": "Nancy Robinson",
+    "email": "nancy.r@example.com",
+    "age": 44,
+    "status": "active",
+    "interests": ["gardening", "bird watching", "cooking"],
+    "address": {
+      "street": "579 Magnolia Rd",
+      "city": "Charleston",
+      "state": "SC",
+      "zip": "29401"
+    },
+    "createdAt": {"$date": "2024-01-08T08:45:00Z"},
+    "lastLogin": {"$date": "2024-01-11T13:25:00Z"}
+  },
+  {
+    "name": "Matthew Clark",
+    "email": "matt.clark@example.com",
+    "age": 25,
+    "status": "active",
+    "interests": ["skateboarding", "graphic design", "music"],
+    "address": {
+      "street": "680 Dogwood Ave",
+      "city": "Portland",
+      "state": "ME",
+      "zip": "04101"
+    },
+    "createdAt": {"$date": "2024-01-10T10:00:00Z"},
+    "lastLogin": {"$date": "2024-01-11T17:30:00Z"}
+  },
+  {
+    "name": "Betty Lewis",
+    "email": "betty.l@example.com",
+    "age": 48,
+    "status": "active",
+    "interests": ["quilting", "book club", "genealogy"],
+    "address": {
+      "street": "791 Redwood Ct",
+      "city": "Sacramento",
+      "state": "CA",
+      "zip": "95814"
+    },
+    "createdAt": {"$date": "2024-01-11T09:30:00Z"},
+    "lastLogin": {"$date": "2024-01-11T14:00:00Z"}
+  },
+  {
+    "name": "Ryan Lee",
+    "email": "ryan.lee@example.com",
+    "age": 29,
+    "status": "active",
+    "interests": ["e-sports", "anime", "coding"],
+    "address": {
+      "street": "802 Cypress Ln",
+      "city": "Raleigh",
+      "state": "NC",
+      "zip": "27601"
+    },
+    "createdAt": {"$date": "2024-01-11T11:15:00Z"},
+    "lastLogin": {"$date": "2024-01-11T16:50:00Z"}
+  },
+  {
+    "name": "Karen Walker",
+    "email": "karen.w@example.com",
+    "age": 35,
+    "status": "active",
+    "interests": ["pilates", "organic cooking", "environmental activism"],
+    "address": {
+      "street": "913 Juniper Dr",
+      "city": "Burlington",
+      "state": "VT",
+      "zip": "05401"
+    },
+    "createdAt": {"$date": "2024-01-11T13:00:00Z"},
+    "lastLogin": {"$date": "2024-01-11T18:45:00Z"}
+  }
+]

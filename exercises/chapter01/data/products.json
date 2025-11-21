@@ -1,0 +1,354 @@
+[
+  {
+    "name": "Wireless Mouse",
+    "category": "Electronics",
+    "price": 29.99,
+    "stock": 150,
+    "brand": "TechPro",
+    "rating": 4.5,
+    "reviews": 342,
+    "specifications": {
+      "connectivity": "Bluetooth",
+      "battery": "AA",
+      "color": "Black",
+      "warranty": "1 year"
+    },
+    "tags": ["computer", "accessories", "wireless"],
+    "createdAt": {"$date": "2023-06-01T00:00:00Z"}
+  },
+  {
+    "name": "Mechanical Keyboard",
+    "category": "Electronics",
+    "price": 89.99,
+    "stock": 75,
+    "brand": "KeyMaster",
+    "rating": 4.8,
+    "reviews": 528,
+    "specifications": {
+      "switch_type": "Cherry MX Blue",
+      "backlight": "RGB",
+      "connection": "USB-C",
+      "warranty": "2 years"
+    },
+    "tags": ["computer", "gaming", "accessories"],
+    "createdAt": {"$date": "2023-06-15T00:00:00Z"}
+  },
+  {
+    "name": "USB-C Hub",
+    "category": "Electronics",
+    "price": 45.99,
+    "stock": 200,
+    "brand": "ConnectPlus",
+    "rating": 4.3,
+    "reviews": 215,
+    "specifications": {
+      "ports": "7-in-1",
+      "power_delivery": "100W",
+      "material": "Aluminum",
+      "warranty": "18 months"
+    },
+    "tags": ["computer", "accessories", "adapter"],
+    "createdAt": {"$date": "2023-07-01T00:00:00Z"}
+  },
+  {
+    "name": "Laptop Stand",
+    "category": "Furniture",
+    "price": 35.50,
+    "stock": 120,
+    "brand": "ErgoDesk",
+    "rating": 4.6,
+    "reviews": 487,
+    "specifications": {
+      "material": "Aluminum",
+      "adjustable": true,
+      "max_weight": "10 lbs",
+      "color": "Silver"
+    },
+    "tags": ["office", "ergonomic", "accessories"],
+    "createdAt": {"$date": "2023-07-10T00:00:00Z"}
+  },
+  {
+    "name": "Noise-Cancelling Headphones",
+    "category": "Electronics",
+    "price": 199.99,
+    "stock": 85,
+    "brand": "AudioMax",
+    "rating": 4.7,
+    "reviews": 1024,
+    "specifications": {
+      "type": "Over-ear",
+      "connectivity": "Bluetooth 5.0",
+      "battery_life": "30 hours",
+      "anc": true,
+      "warranty": "1 year"
+    },
+    "tags": ["audio", "wireless", "premium"],
+    "createdAt": {"$date": "2023-07-20T00:00:00Z"}
+  },
+  {
+    "name": "Webcam HD 1080p",
+    "category": "Electronics",
+    "price": 59.99,
+    "stock": 95,
+    "brand": "VisionTech",
+    "rating": 4.4,
+    "reviews": 312,
+    "specifications": {
+      "resolution": "1080p",
+      "frame_rate": "30fps",
+      "autofocus": true,
+      "microphone": "Built-in",
+      "warranty": "1 year"
+    },
+    "tags": ["video", "streaming", "computer"],
+    "createdAt": {"$date": "2023-08-01T00:00:00Z"}
+  },
+  {
+    "name": "External SSD 1TB",
+    "category": "Electronics",
+    "price": 129.99,
+    "stock": 140,
+    "brand": "SpeedDrive",
+    "rating": 4.9,
+    "reviews": 876,
+    "specifications": {
+      "capacity": "1TB",
+      "interface": "USB 3.2 Gen 2",
+      "read_speed": "1050 MB/s",
+      "write_speed": "1000 MB/s",
+      "warranty": "5 years"
+    },
+    "tags": ["storage", "portable", "fast"],
+    "createdAt": {"$date": "2023-08-15T00:00:00Z"}
+  },
+  {
+    "name": "Monitor 27 inch 4K",
+    "category": "Electronics",
+    "price": 449.99,
+    "stock": 45,
+    "brand": "ViewPerfect",
+    "rating": 4.8,
+    "reviews": 654,
+    "specifications": {
+      "size": "27 inch",
+      "resolution": "3840x2160",
+      "refresh_rate": "60Hz",
+      "panel_type": "IPS",
+      "warranty": "3 years"
+    },
+    "tags": ["display", "monitor", "4k"],
+    "createdAt": {"$date": "2023-09-01T00:00:00Z"}
+  },
+  {
+    "name": "Ergonomic Office Chair",
+    "category": "Furniture",
+    "price": 299.99,
+    "stock": 35,
+    "brand": "ComfortSeat",
+    "rating": 4.6,
+    "reviews": 423,
+    "specifications": {
+      "material": "Mesh",
+      "adjustable_armrests": true,
+      "lumbar_support": true,
+      "max_weight": "300 lbs",
+      "warranty": "5 years"
+    },
+    "tags": ["office", "furniture", "ergonomic"],
+    "createdAt": {"$date": "2023-09-10T00:00:00Z"}
+  },
+  {
+    "name": "LED Desk Lamp",
+    "category": "Lighting",
+    "price": 39.99,
+    "stock": 180,
+    "brand": "BrightLight",
+    "rating": 4.5,
+    "reviews": 267,
+    "specifications": {
+      "power": "12W",
+      "color_temperature": "3000K-6000K",
+      "adjustable": true,
+      "usb_port": true,
+      "warranty": "2 years"
+    },
+    "tags": ["lighting", "office", "adjustable"],
+    "createdAt": {"$date": "2023-09-20T00:00:00Z"}
+  },
+  {
+    "name": "Wireless Charger",
+    "category": "Electronics",
+    "price": 24.99,
+    "stock": 220,
+    "brand": "ChargeFast",
+    "rating": 4.3,
+    "reviews": 189,
+    "specifications": {
+      "output": "15W",
+      "compatibility": "Qi-enabled devices",
+      "material": "Aluminum",
+      "warranty": "1 year"
+    },
+    "tags": ["charging", "wireless", "mobile"],
+    "createdAt": {"$date": "2023-10-01T00:00:00Z"}
+  },
+  {
+    "name": "USB Microphone",
+    "category": "Electronics",
+    "price": 79.99,
+    "stock": 110,
+    "brand": "AudioPro",
+    "rating": 4.7,
+    "reviews": 543,
+    "specifications": {
+      "type": "Condenser",
+      "pattern": "Cardioid",
+      "connection": "USB",
+      "mute_button": true,
+      "warranty": "2 years"
+    },
+    "tags": ["audio", "recording", "streaming"],
+    "createdAt": {"$date": "2023-10-10T00:00:00Z"}
+  },
+  {
+    "name": "Cable Management Box",
+    "category": "Accessories",
+    "price": 18.99,
+    "stock": 275,
+    "brand": "OrganizeIt",
+    "rating": 4.2,
+    "reviews": 156,
+    "specifications": {
+      "material": "ABS Plastic",
+      "size": "Large",
+      "color": "White",
+      "cable_capacity": "6 power strips"
+    },
+    "tags": ["organization", "office", "cables"],
+    "createdAt": {"$date": "2023-10-20T00:00:00Z"}
+  },
+  {
+    "name": "Laptop Backpack",
+    "category": "Bags",
+    "price": 49.99,
+    "stock": 160,
+    "brand": "TravelPro",
+    "rating": 4.5,
+    "reviews": 398,
+    "specifications": {
+      "laptop_size": "Up to 17 inch",
+      "material": "Water-resistant nylon",
+      "pockets": 12,
+      "usb_charging_port": true,
+      "warranty": "1 year"
+    },
+    "tags": ["travel", "laptop", "bag"],
+    "createdAt": {"$date": "2023-11-01T00:00:00Z"}
+  },
+  {
+    "name": "Bluetooth Speaker",
+    "category": "Electronics",
+    "price": 69.99,
+    "stock": 125,
+    "brand": "SoundWave",
+    "rating": 4.6,
+    "reviews": 721,
+    "specifications": {
+      "power": "20W",
+      "battery_life": "12 hours",
+      "waterproof": "IPX7",
+      "bluetooth": "5.0",
+      "warranty": "1 year"
+    },
+    "tags": ["audio", "portable", "wireless"],
+    "createdAt": {"$date": "2023-11-15T00:00:00Z"}
+  },
+  {
+    "name": "Smart Watch",
+    "category": "Electronics",
+    "price": 249.99,
+    "stock": 70,
+    "brand": "FitTime",
+    "rating": 4.4,
+    "reviews": 512,
+    "specifications": {
+      "display": "1.4 inch AMOLED",
+      "battery_life": "7 days",
+      "water_resistant": "5ATM",
+      "heart_rate_monitor": true,
+      "warranty": "1 year"
+    },
+    "tags": ["wearable", "fitness", "smart"],
+    "createdAt": {"$date": "2023-12-01T00:00:00Z"}
+  },
+  {
+    "name": "Graphics Tablet",
+    "category": "Electronics",
+    "price": 99.99,
+    "stock": 55,
+    "brand": "DrawMaster",
+    "rating": 4.7,
+    "reviews": 289,
+    "specifications": {
+      "active_area": "10x6 inches",
+      "pressure_levels": 8192,
+      "connectivity": "USB-C",
+      "stylus_included": true,
+      "warranty": "1 year"
+    },
+    "tags": ["art", "drawing", "creative"],
+    "createdAt": {"$date": "2023-12-10T00:00:00Z"}
+  },
+  {
+    "name": "Phone Stand",
+    "category": "Accessories",
+    "price": 15.99,
+    "stock": 300,
+    "brand": "StandUp",
+    "rating": 4.3,
+    "reviews": 178,
+    "specifications": {
+      "material": "Aluminum",
+      "adjustable": true,
+      "color": "Space Gray",
+      "compatibility": "All smartphones"
+    },
+    "tags": ["mobile", "desk", "accessories"],
+    "createdAt": {"$date": "2023-12-20T00:00:00Z"}
+  },
+  {
+    "name": "Wireless Earbuds",
+    "category": "Electronics",
+    "price": 89.99,
+    "stock": 190,
+    "brand": "SoundPods",
+    "rating": 4.5,
+    "reviews": 834,
+    "specifications": {
+      "battery_life": "6 hours",
+      "case_battery": "24 hours",
+      "water_resistant": "IPX4",
+      "anc": true,
+      "warranty": "1 year"
+    },
+    "tags": ["audio", "wireless", "earbuds"],
+    "createdAt": {"$date": "2024-01-05T00:00:00Z"}
+  },
+  {
+    "name": "Desk Organizer",
+    "category": "Accessories",
+    "price": 27.99,
+    "stock": 215,
+    "brand": "NeatDesk",
+    "rating": 4.4,
+    "reviews": 203,
+    "specifications": {
+      "material": "Bamboo",
+      "compartments": 8,
+      "drawer": true,
+      "dimensions": "12x6x4 inches"
+    },
+    "tags": ["organization", "office", "desk"],
+    "createdAt": {"$date": "2024-01-10T00:00:00Z"}
+  }
+]
