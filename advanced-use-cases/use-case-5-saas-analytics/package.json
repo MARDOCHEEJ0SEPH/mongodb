@@ -1,0 +1,34 @@
+{
+  "name": "saas-analytics-platform",
+  "version": "1.0.0",
+  "description": "Multi-tenant SaaS Analytics Platform - Production-ready implementation with MongoDB",
+  "main": "saas-analytics-platform.js",
+  "scripts": {
+    "demo": "node saas-analytics-platform.js",
+    "test": "echo 'Run specific tests from TESTING.md'",
+    "start": "node saas-analytics-platform.js"
+  },
+  "keywords": [
+    "mongodb",
+    "multi-tenancy",
+    "saas",
+    "analytics",
+    "real-time",
+    "dashboard",
+    "metrics",
+    "sharding"
+  ],
+  "author": "MongoDB Examples",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "mongodb": "^6.0.0"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mongodb/examples"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "social-media-platform",
+  "version": "1.0.0",
+  "description": "Advanced MongoDB use case: Social Media Feed with Real-Time Updates",
+  "main": "social-media-platform.js",
+  "scripts": {
+    "start": "node social-media-platform.js",
+    "demo": "node social-media-platform.js --demo",
+    "test": "node test-social-media.js"
+  },
+  "keywords": [
+    "mongodb",
+    "social-media",
+    "real-time",
+    "fan-out",
+    "change-streams",
+    "websocket"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "mongodb": "^6.0.0",
+    "express": "^4.18.2",
+    "socket.io": "^4.6.0",
+    "ioredis": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
